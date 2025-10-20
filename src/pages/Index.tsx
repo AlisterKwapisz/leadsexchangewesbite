@@ -4,7 +4,6 @@ import TrustStrip from "@/components/TrustStrip";
 import Problem from "@/components/Problem";
 import OfferCards from "@/components/OfferCards";
 import Guarantee from "@/components/Guarantee";
-import Results from "@/components/Results";
 import SocialProof from "@/components/SocialProof";
 import FAQ from "@/components/FAQ";
 import Urgency from "@/components/Urgency";
@@ -23,7 +22,6 @@ const Index = () => {
         <Problem />
         <OfferCards />
         <Guarantee />
-        <Results />
         <FAQ />
         <Urgency />
         <FinalCTA />
