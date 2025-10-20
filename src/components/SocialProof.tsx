@@ -17,7 +17,7 @@ const SocialProof = () => {
       metrics: [
         { icon: TrendingUp, value: "85% Faster", description: "content creation and publishing" },
         { icon: Clock, value: "15 Hours Saved", description: "per week on content production" },
-        { icon: DollarSign, value: "5x Output", description: "more articles published monthly" },
+        { icon: DollarSign, value: "200x Output", description: "more articles published monthly" },
         { icon: BarChart, value: "100% Consistency", description: "in formatting and quality" }
       ]
     },
