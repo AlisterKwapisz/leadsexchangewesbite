@@ -48,15 +48,15 @@ const TrustStrip = () => {
   ];
 
   return (
-    <section className="py-12 bg-secondary/30">
+    <section className="py-16 lg:py-20 bg-background border-y border-border">
       <div className="w-full">
-        <div className="text-center mb-16">
-          <p className="text-2xl text-muted-foreground mb-8">
+        <div className="text-center mb-12">
+          <p className="text-xl md:text-2xl text-muted-foreground">
             Tools we work with:
           </p>
         </div>
         
-        <div className="bg-card/50 backdrop-blur-sm py-16 border-0">
+        <div className="py-12">
           <div style={{ height: '160px', position: 'relative', overflow: 'hidden' }}>
             <LogoLoop
               logos={platformLogos}

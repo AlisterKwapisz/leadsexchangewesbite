@@ -26,30 +26,30 @@ const Problem = () => {
   ];
 
   return (
-    <section className="py-20 bg-secondary/30">
-      <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center mb-16">
-          <h2 className="text-3xl md:text-4xl font-bold text-foreground mb-6">
+    <section className="py-24 lg:py-32 bg-background">
+      <div className="container mx-auto px-6 sm:px-8 lg:px-12 max-w-7xl">
+        <div className="text-center mb-20">
+          <h2 className="text-4xl md:text-5xl lg:text-6xl font-semibold text-foreground mb-8 tracking-tight">
             Your Team Is Drowning in Manual, Repetitive Tasks
           </h2>
-          <p className="text-xl text-muted-foreground max-w-3xl mx-auto mb-12">
-            <strong>The reality:</strong> Your best people spend 60% of their time on tasks that could be automated, instead of focusing on strategy and client relationships.
+          <p className="text-xl md:text-2xl text-muted-foreground max-w-4xl mx-auto mb-12 leading-relaxed">
+            <strong className="text-foreground font-medium">The reality:</strong> Your best people spend 60% of their time on tasks that could be automated, instead of focusing on strategy and client relationships.
           </p>
         </div>
 
-        <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6 mb-12">
+        <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6 mb-16">
           {painPoints.map((point, index) => {
             const IconComponent = point.icon;
             return (
-              <Card key={index} className="text-center p-6 hover:shadow-lg transition-shadow">
+              <Card key={index} className="text-center p-8">
                 <CardContent className="pt-6">
-                  <div className="w-12 h-12 rounded-full bg-destructive/10 flex items-center justify-center mx-auto mb-4">
-                    <IconComponent className="w-6 h-6 text-destructive" />
+                  <div className="w-14 h-14 rounded-2xl bg-secondary flex items-center justify-center mx-auto mb-6">
+                    <IconComponent className="w-7 h-7 text-destructive" />
                   </div>
-                  <div className="font-bold text-lg text-foreground mb-2">
+                  <div className="font-semibold text-lg text-foreground mb-3">
                     {point.stat}
                   </div>
-                  <p className="text-muted-foreground text-sm">
+                  <p className="text-muted-foreground text-sm leading-relaxed">
                     {point.description}
                   </p>
                 </CardContent>
@@ -59,7 +59,7 @@ const Problem = () => {
         </div>
 
         <div className="text-center">
-          <p className="text-xl text-muted-foreground italic">
+          <p className="text-xl md:text-2xl text-muted-foreground max-w-3xl mx-auto leading-relaxed">
             "What if your team could focus 100% on high-value work while AI handles the repetitive tasks?"
           </p>
         </div>

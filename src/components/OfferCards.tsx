@@ -24,34 +24,34 @@ const OfferCards = () => {
   ];
 
   return (
-    <section id="how-it-works" className="py-20">
-      <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center mb-16 max-w-4xl mx-auto">
-          <h2 className="text-3xl md:text-4xl font-bold text-foreground mb-4">
+    <section id="how-it-works" className="py-24 lg:py-32 bg-secondary">
+      <div className="container mx-auto px-6 sm:px-8 lg:px-12 max-w-7xl">
+        <div className="text-center mb-20 max-w-5xl mx-auto">
+          <h2 className="text-4xl md:text-5xl lg:text-6xl font-semibold text-foreground mb-6 tracking-tight">
             Our AI-Powered Automation Process
           </h2>
-          <p className="text-xl text-muted-foreground">
+          <p className="text-xl md:text-2xl text-muted-foreground leading-relaxed">
             We build custom AI solutions that save time and scale your operations
           </p>
         </div>
 
-        <div className="grid md:grid-cols-3 gap-8">
+        <div className="grid md:grid-cols-3 gap-8 max-w-6xl mx-auto">
           {steps.map((step, index) => {
             const Icon = step.icon;
             return (
-              <Card key={index} className="text-center group hover:shadow-lg transition-all duration-300 relative">
-                <CardHeader className="pb-4">
-                  <div className="absolute -top-4 left-1/2 transform -translate-x-1/2">
-                    <div className="w-8 h-8 bg-primary rounded-full flex items-center justify-center text-white text-sm font-bold">
+              <Card key={index} className="text-center group relative">
+                <CardHeader className="pb-6 pt-10">
+                  <div className="absolute -top-5 left-1/2 transform -translate-x-1/2">
+                    <div className="w-10 h-10 bg-foreground rounded-full flex items-center justify-center text-background text-sm font-semibold shadow-sm">
                       {step.number}
                     </div>
                   </div>
-                  <div className="w-12 h-12 bg-accent/10 rounded-lg flex items-center justify-center mx-auto mb-4 mt-4 group-hover:bg-accent/20 transition-colors">
-                    <Icon className="w-6 h-6 text-accent" />
+                  <div className="w-16 h-16 bg-secondary rounded-2xl flex items-center justify-center mx-auto mb-6 mt-2">
+                    <Icon className="w-8 h-8 text-foreground" />
                   </div>
-                  <CardTitle className="text-xl">{step.title}</CardTitle>
+                  <CardTitle className="text-xl font-semibold">{step.title}</CardTitle>
                 </CardHeader>
-                <CardContent>
+                <CardContent className="pb-10">
                   <p className="text-muted-foreground leading-relaxed">
                     {step.description}
                   </p>

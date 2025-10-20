@@ -26,33 +26,33 @@ const Results = () => {
   ];
 
   return (
-    <section id="benefits" className="py-20 bg-secondary/30">
-      <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center mb-16">
-          <h2 className="text-3xl md:text-4xl font-bold text-foreground mb-4">
+    <section id="benefits" className="py-24 lg:py-32 bg-background">
+      <div className="container mx-auto px-6 sm:px-8 lg:px-12 max-w-7xl">
+        <div className="text-center mb-20">
+          <h2 className="text-4xl md:text-5xl lg:text-6xl font-semibold text-foreground mb-6 tracking-tight">
             What Changes When You Partner With Us
           </h2>
-          <p className="text-xl text-muted-foreground">
+          <p className="text-xl md:text-2xl text-muted-foreground leading-relaxed">
             Transformative results for your business and your team
           </p>
         </div>
 
         {/* Business Benefits */}
         <div className="mb-16">
-          <h3 className="text-2xl font-bold text-center text-foreground mb-8">
+          <h3 className="text-3xl md:text-4xl font-semibold text-center text-foreground mb-12">
             For Your Business:
           </h3>
           <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
             {businessBenefits.map((result, index) => {
               const IconComponent = result.icon;
               return (
-                <Card key={index} className="text-center group hover:shadow-lg transition-shadow">
-                  <CardContent className="pt-8 pb-6">
-                    <div className="w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center mx-auto mb-4 group-hover:bg-primary/20 transition-colors">
-                      <IconComponent className="w-6 h-6 text-primary" />
+                <Card key={index} className="text-center group">
+                  <CardContent className="pt-10 pb-8">
+                    <div className="w-14 h-14 rounded-2xl bg-secondary flex items-center justify-center mx-auto mb-6">
+                      <IconComponent className="w-7 h-7 text-foreground" />
                     </div>
-                    <h4 className="text-lg font-semibold text-foreground mb-2">
-                      📈 {result.title}
+                    <h4 className="text-lg font-semibold text-foreground mb-3">
+                      {result.title}
                     </h4>
                     <p className="text-muted-foreground text-sm leading-relaxed">
                       {result.description}
