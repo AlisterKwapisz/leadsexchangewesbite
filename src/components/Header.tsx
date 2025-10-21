@@ -1,5 +1,11 @@
 import { Button } from "@/components/ui/button";
-import { Menu, X } from "lucide-react";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
+import { Menu, X, ChevronDown } from "lucide-react";
 import { useState } from "react";
 
 const Header = () => {
@@ -9,6 +15,10 @@ const Header = () => {
     { name: "Our Guarantee", href: "#guarantee" },
     { name: "Testimonials", href: "#testimonials" },
     { name: "Contact", href: "#contact" },
+  ];
+
+  const toolsItems = [
+    { name: "SEO HTML Article Generator", href: "https://article-generator.bfyautomation.com/" },
   ];
 
   return (
@@ -31,6 +41,26 @@ const Header = () => {
                 {item.name}
               </a>
             ))}
+            <DropdownMenu>
+              <DropdownMenuTrigger className="flex items-center gap-1 text-muted-foreground hover:text-foreground transition-colors text-sm font-medium outline-none">
+                Tools
+                <ChevronDown className="h-4 w-4" />
+              </DropdownMenuTrigger>
+              <DropdownMenuContent align="end" className="min-w-[240px]">
+                {toolsItems.map((item) => (
+                  <DropdownMenuItem key={item.name} asChild>
+                    <a
+                      href={item.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="cursor-pointer"
+                    >
+                      {item.name}
+                    </a>
+                  </DropdownMenuItem>
+                ))}
+              </DropdownMenuContent>
+            </DropdownMenu>
           </nav>
 
           {/* Desktop CTA */}
@@ -76,6 +106,21 @@ const Header = () => {
                   {item.name}
                 </a>
               ))}
+              <div className="border-t border-border pt-2 mt-2">
+                <div className="px-4 py-2 text-sm font-semibold text-foreground">Tools</div>
+                {toolsItems.map((item) => (
+                  <a
+                    key={item.name}
+                    href={item.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="block px-4 py-3 text-base font-medium text-muted-foreground hover:text-foreground hover:bg-secondary rounded-lg transition-colors"
+                    onClick={() => setIsMenuOpen(false)}
+                  >
+                    {item.name}
+                  </a>
+                ))}
+              </div>
               <div className="flex flex-col space-y-3 px-4 pt-4">
                 <Button variant="outline" size="sm" className="w-full">
                   Contact
