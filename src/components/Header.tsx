@@ -18,8 +18,8 @@ const Header = () => {
   ];
 
   const toolsItems = [
-    { name: "SEO HTML Article Generator", href: "https://article-generator.bfyautomation.com/" },
     { name: "AI Employee Generator", href: "https://ai-employee-maker.bfyautomation.com/" },
+    { name: "SEO HTML Article Generator", href: "https://article-generator.bfyautomation.com/" },
   ];
 
   return (
