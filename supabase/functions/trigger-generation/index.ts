@@ -1205,7 +1205,7 @@ All external links should appear in the footer summary of the article (in the So
 Write full HTML anchor tags in-line, ready for web use. Do not use placeholders or footnote-style references.
 
 
-If multiple sources cite the same fact/statement, select one at random from Perplexity’s output to ensure variety. So there should only be one citation per fact/statement.`;
+If multiple sources cite the same fact/statement, select one at random from Perplexity's output to ensure variety. So there should only be one citation per fact/statement.`
           },
           {
             role: 'user',
@@ -1248,7 +1248,7 @@ Example code:
         <h3 class="summary-section-title">Essential Reads</h3>
         <ul class="summary-link-list">
           <li class="summary-link-item">
-...`;
+...`
           }
         ],
       }),
