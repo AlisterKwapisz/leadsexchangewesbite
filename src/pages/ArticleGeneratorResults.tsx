@@ -113,28 +113,6 @@ const ArticleGeneratorResults = () => {
     };
   }, [generationId, navigate, isLoadingAuth]);
 
-
-  if (isLoading) {
-    return (
-      <div className="min-h-screen bg-background flex items-center justify-center p-4">
-        <div className="text-center space-y-4">
-          <Loader2 className="w-12 h-12 text-foreground animate-spin mx-auto" />
-          <p className="text-muted-foreground">Preparing your article...</p>
-        </div>
-      </div>
-    );
-  }
-
-  if (!html) {
-    return null;
-  }
-
-  const handleCopyHTML = () => {
-    if (!html) return;
-    navigator.clipboard.writeText(html);
-    toast.success("HTML copied to clipboard!");
-  };
-
   const sanitizedHtml = html ? DOMPurify.sanitize(html, {
     ALLOWED_TAGS: ['p', 'h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'ul', 'ol', 'li', 'a', 'strong', 'em', 'img', 'div', 'span', 'br', 'hr', 'blockquote', 'pre', 'code', 'table', 'thead', 'tbody', 'tr', 'td', 'th', 'caption', 'colgroup', 'svg', 'g', 'path', 'polyline', 'line', 'button', 'details', 'summary', 'section', 'article', 'header', 'footer', 'main', 'figure', 'figcaption', 'video', 'audio', 'source'],
     ALLOWED_ATTR: ['href', 'src', 'alt', 'title', 'class', 'id', 'style', 'colspan', 'rowspan', 'scope', 'role', 'tabindex', 'target', 'rel', 'viewBox', 'fill', 'stroke', 'stroke-width', 'width', 'height', 'aria-label', 'aria-labelledby', 'aria-hidden', 'onclick', 'type', 'controls', 'poster', 'playsinline', 'loading', 'decoding', 'fetchpriority'],
@@ -181,6 +159,28 @@ const ArticleGeneratorResults = () => {
       window.clearInterval(interval);
     };
   }, [srcDoc]);
+
+  if (isLoading) {
+    return (
+      <div className="min-h-screen bg-background flex items-center justify-center p-4">
+        <div className="text-center space-y-4">
+          <Loader2 className="w-12 h-12 text-foreground animate-spin mx-auto" />
+          <p className="text-muted-foreground">Preparing your article...</p>
+        </div>
+      </div>
+    );
+  }
+
+  if (!html) {
+    return null;
+  }
+
+  const handleCopyHTML = () => {
+    if (!html) return;
+    navigator.clipboard.writeText(html);
+    toast.success("HTML copied to clipboard!");
+  };
+
   return (
     <div className="min-h-screen bg-background p-4">
       <div className="max-w-4xl mx-auto space-y-6 py-8">
