@@ -1,7 +1,7 @@
 import { useEffect, useState, useRef } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import { Button } from "@/components/ui/button";
-import { Copy, Loader2 } from "lucide-react";
+import { Copy, Loader2, ArrowLeft } from "lucide-react";
 import { toast } from "sonner";
 import { supabase } from "@/integrations/supabase/client";
 import DOMPurify from "dompurify";
@@ -198,6 +198,15 @@ const ArticleGeneratorResults = () => {
 
   return (
     <div className="min-h-screen bg-background p-4">
+      <Button
+        variant="ghost"
+        size="sm"
+        onClick={() => navigate("/article-generator/main")}
+        className="absolute left-6 top-6"
+      >
+        <ArrowLeft className="w-4 h-4 mr-2" />
+        Back
+      </Button>
       <div className="max-w-4xl mx-auto space-y-6 py-8">
         {/* Heading */}
         <h1 className="text-3xl font-bold text-center text-foreground mb-4">

@@ -280,11 +280,12 @@ const AIEmployeeChat = () => {
             <div className="flex items-center gap-3">
               <Button
                 variant="ghost"
-                size="icon"
+                size="sm"
                 onClick={() => navigate("/ai-employee/setup")}
                 className="flex-shrink-0"
               >
-                <ArrowLeft className="w-5 h-5" />
+                <ArrowLeft className="w-4 h-4 mr-2" />
+                Back
               </Button>
               <div className="p-2 rounded-full bg-foreground">
                 <Bot className="w-5 h-5 text-background" />

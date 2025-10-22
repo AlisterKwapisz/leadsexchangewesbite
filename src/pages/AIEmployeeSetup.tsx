@@ -5,7 +5,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from "@/components/ui/dialog";
-import { Bot, Loader2 } from "lucide-react";
+import { Bot, Loader2, ArrowLeft } from "lucide-react";
 import { toast } from "sonner";
 import { supabase } from "@/integrations/supabase/client";
 import { Session } from "@supabase/supabase-js";
@@ -169,6 +169,15 @@ const AIEmployeeSetup = () => {
       <div className="min-h-screen flex items-center justify-center p-6 bg-background">
         <Card className="w-full max-w-2xl">
           <CardHeader className="text-center space-y-3 pb-6">
+            <Button
+              variant="ghost"
+              size="sm"
+              onClick={() => navigate("/ai-employee")}
+              className="absolute left-6 top-6"
+            >
+              <ArrowLeft className="w-4 h-4 mr-2" />
+              Back
+            </Button>
             <div className="flex justify-center mb-2">
               <div className="p-3 rounded-full bg-foreground">
                 <Bot className="w-6 h-6 text-background" strokeWidth={2} />
