@@ -15,7 +15,7 @@ const Header = () => {
     { name: "Our Guarantee", href: "#guarantee" },
     { name: "Testimonials", href: "#testimonials" },
     { name: "Contact", href: "#contact" },
-    { name: "AI Blog", href: "#aiblog" },
+    { name: "AI Blog", href: "https://blog.bfyautomation.com" }, // full URL
   ];
 
   const toolsItems = [
