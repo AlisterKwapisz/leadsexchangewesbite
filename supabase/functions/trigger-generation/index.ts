@@ -61,16 +61,8 @@ serve(async (req) => {
 
     console.log("Created generation record:", generation.id);
 
-    // Build user prompt - be explicit that we want the complete article NOW
-    const userPrompt = `Write a complete, ready-to-publish 500-word article on: "${title}"
-
-CRITICAL INSTRUCTIONS:
-- Write the COMPLETE article immediately - do NOT ask for clarifications or additional details
-- The article must be 500 words and include engaging elements (tables, stat boxes, callout boxes, tooltips, summary card)
-- Return ONLY the final HTML article content
-- Do NOT return confirmation messages, questions, or requests for more information
-
-Write the full article now.`;
+    // Build user prompt
+    const userPrompt = `Objective: Please write a 500 word article on this topic '${title}'. Include engaging elements like tables, stat boxes, callout boxes, tooltips, and a summary card where appropriate. Remember each article must end with an Enhanced Summary (Tab)`;
 
     const systemPrompt = `Formatting
 General
@@ -132,7 +124,6 @@ Include 1 to 4 external links per article in the Sources section of the footer s
 
     console.log("Calling Lovable AI...");
 
-    // Use tool calling to force structured article output
     const aiResponse = await fetch("https://ai.gateway.lovable.dev/v1/chat/completions", {
       method: "POST",
       headers: {
@@ -140,7 +131,7 @@ Include 1 to 4 external links per article in the Sources section of the footer s
         "Content-Type": "application/json",
       },
       body: JSON.stringify({
-        model: "google/gemini-2.5-flash",
+        model: "openai/gpt-5",
         messages: [
           {
             role: "system",
@@ -1060,34 +1051,9 @@ Example code:
         <h3 class="summary-section-title">Essential Reads</h3>
         <ul class="summary-link-list">
           <li class="summary-link-item">
- ...`,
+...`,
           },
         ],
-        tools: [
-          {
-            type: "function",
-            function: {
-              name: "submit_article",
-              description: "Submit the complete HTML article",
-              parameters: {
-                type: "object",
-                properties: {
-                  html_content: {
-                    type: "string",
-                    description: "The complete HTML article content following all formatting guidelines"
-                  },
-                  is_complete: {
-                    type: "boolean",
-                    description: "True if this is a complete article ready for publication"
-                  }
-                },
-                required: ["html_content", "is_complete"],
-                additionalProperties: false
-              }
-            }
-          }
-        ],
-        tool_choice: { type: "function", function: { name: "submit_article" } }
       }),
     });
 
@@ -1098,34 +1064,9 @@ Example code:
     }
 
     const aiData = await aiResponse.json();
-    console.log("AI response received");
+    const generatedHtml = aiData.choices[0].message.content;
 
-    // Extract structured output from tool call
-    const toolCall = aiData.choices[0]?.message?.tool_calls?.[0];
-    if (!toolCall || toolCall.function.name !== "submit_article") {
-      console.error("No valid tool call in response:", JSON.stringify(aiData.choices[0]));
-      throw new Error("AI did not use the article submission tool");
-    }
-
-    const articleData = JSON.parse(toolCall.function.arguments);
-    const generatedHtml = articleData.html_content;
-    const isComplete = articleData.is_complete;
-
-    if (!generatedHtml) {
-      throw new Error("No content in AI response");
-    }
-
-    // Validate that this is actually an article, not a confirmation message
-    if (!isComplete || generatedHtml.length < 200 || 
-        generatedHtml.toLowerCase().includes("i am ready to write") ||
-        generatedHtml.toLowerCase().includes("i just need") ||
-        generatedHtml.toLowerCase().includes("please confirm")) {
-      console.error("AI returned incomplete or confirmation message:", generatedHtml.substring(0, 200));
-      throw new Error("AI did not generate a complete article - received confirmation message instead");
-    }
-
-    console.log("Article validation passed, HTML length:", generatedHtml.length);
-    console.log("Updating record...");
+    console.log("AI generation complete, updating record...");
 
     // Update the generation with the HTML and mark as good
     const { error: updateError } = await supabase
