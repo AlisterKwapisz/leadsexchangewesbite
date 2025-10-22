@@ -136,7 +136,7 @@ const ArticleGeneratorMain = () => {
             <Button
               variant="ghost"
               size="sm"
-              onClick={() => navigate("/article-generator")}
+              onClick={() => navigate("/")}
               className="absolute left-6 top-6"
             >
               <ArrowLeft className="w-4 h-4 mr-2" />
