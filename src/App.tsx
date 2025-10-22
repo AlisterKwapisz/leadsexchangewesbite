@@ -5,6 +5,15 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 import Index from "./pages/Index";
 import NotFound from "./pages/NotFound";
+import ArticleGenerator from "./pages/ArticleGenerator";
+import ArticleGeneratorMain from "./pages/ArticleGeneratorMain";
+import ArticleGeneratorProgress from "./pages/ArticleGeneratorProgress";
+import ArticleGeneratorResults from "./pages/ArticleGeneratorResults";
+import ArticleGeneratorThankYou from "./pages/ArticleGeneratorThankYou";
+import AIEmployee from "./pages/AIEmployee";
+import AIEmployeeSetup from "./pages/AIEmployeeSetup";
+import AIEmployeeChat from "./pages/AIEmployeeChat";
+import Banned from "./pages/Banned";
 
 const queryClient = new QueryClient();
 
@@ -16,6 +25,18 @@ const App = () => (
       <BrowserRouter>
         <Routes>
           <Route path="/" element={<Index />} />
+          {/* Article Generator Routes */}
+          <Route path="/article-generator" element={<ArticleGenerator />} />
+          <Route path="/article-generator/main" element={<ArticleGeneratorMain />} />
+          <Route path="/article-generator/progress" element={<ArticleGeneratorProgress />} />
+          <Route path="/article-generator/results" element={<ArticleGeneratorResults />} />
+          <Route path="/article-generator/thank-you" element={<ArticleGeneratorThankYou />} />
+          <Route path="/article-generator/banned" element={<Banned />} />
+          {/* AI Employee Routes */}
+          <Route path="/ai-employee" element={<AIEmployee />} />
+          <Route path="/ai-employee/setup" element={<AIEmployeeSetup />} />
+          <Route path="/ai-employee/chat/:sessionId" element={<AIEmployeeChat />} />
+          <Route path="/ai-employee/banned" element={<Banned />} />
           {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
           <Route path="*" element={<NotFound />} />
         </Routes>

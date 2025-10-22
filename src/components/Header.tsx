@@ -18,8 +18,8 @@ const Header = () => {
   ];
 
   const toolsItems = [
-    { name: "AI Employee Generator", href: "https://ai-employee-maker.bfyautomation.com/" },
-    { name: "SEO HTML Article Generator", href: "https://article-generator.bfyautomation.com/" },
+    { name: "AI Employee Generator", href: "/ai-employee" },
+    { name: "SEO HTML Article Generator", href: "/article-generator" },
   ];
 
   return (
@@ -50,7 +50,7 @@ const Header = () => {
               <DropdownMenuContent align="end" className="min-w-[240px]">
                 {toolsItems.map((item) => (
                   <DropdownMenuItem key={item.name} asChild>
-                    <a href={item.href} target="_blank" rel="noopener noreferrer" className="cursor-pointer">
+                    <a href={item.href} className="cursor-pointer">
                       {item.name}
                     </a>
                   </DropdownMenuItem>
@@ -104,8 +104,6 @@ const Header = () => {
                   <a
                     key={item.name}
                     href={item.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
                     className="block px-4 py-3 text-base font-medium text-muted-foreground hover:text-foreground hover:bg-secondary rounded-lg transition-colors"
                     onClick={() => setIsMenuOpen(false)}
                   >
