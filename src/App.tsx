@@ -13,6 +13,9 @@ import ArticleGeneratorThankYou from "./pages/ArticleGeneratorThankYou";
 import AIEmployee from "./pages/AIEmployee";
 import AIEmployeeSetup from "./pages/AIEmployeeSetup";
 import AIEmployeeChat from "./pages/AIEmployeeChat";
+import AIVoiceAgentEntry from "./pages/AIVoiceAgentEntry";
+import AIVoiceAgentSetup from "./pages/AIVoiceAgentSetup";
+import AIVoiceAgent from "./pages/AIVoiceAgent";
 import Banned from "./pages/Banned";
 
 const queryClient = new QueryClient();
@@ -37,6 +40,10 @@ const App = () => (
           <Route path="/ai-employee/setup" element={<AIEmployeeSetup />} />
           <Route path="/ai-employee/chat/:sessionId" element={<AIEmployeeChat />} />
           <Route path="/ai-employee/banned" element={<Banned />} />
+          {/* AI Voice Agent Routes */}
+          <Route path="/ai-voice-agent" element={<AIVoiceAgentEntry />} />
+          <Route path="/ai-voice-agent/setup" element={<AIVoiceAgentSetup />} />
+          <Route path="/ai-voice-agent/:sessionId" element={<AIVoiceAgent />} />
           {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
           <Route path="*" element={<NotFound />} />
         </Routes>

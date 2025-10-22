@@ -19,6 +19,7 @@ const Header = () => {
 
   const toolsItems = [
     { name: "AI Employee Generator", href: "/ai-employee" },
+    { name: "AI Voice Generator", href: "/ai-voice-agent" },
     { name: "SEO HTML Article Generator", href: "/article-generator" },
   ];
 

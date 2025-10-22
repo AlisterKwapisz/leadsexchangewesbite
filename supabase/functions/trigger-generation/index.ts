@@ -12,10 +12,10 @@ serve(async (req) => {
   }
 
   try {
-    const { title, elements } = await req.json();
+    const { title } = await req.json();
 
-    if (!title || !elements) {
-      throw new Error("Title and elements are required");
+    if (!title) {
+      throw new Error("Title is required");
     }
 
     // Get auth header
@@ -48,7 +48,6 @@ serve(async (req) => {
       .insert({
         user_id: user.id,
         title: title,
-        elements: elements,
         intent: null,
         html: null,
       })
@@ -63,19 +62,7 @@ serve(async (req) => {
     console.log("Created generation record:", generation.id);
 
     // Build user prompt
-    const userPrompt = `Objective
-Please write a 500 word article on this topic '${title}'
-
-The only elements you should include are:
-
-Standard tables: ${elements.standard_tables || false}
-Comparison tables: ${elements.comparison_tables || false}
-Stat boxes: ${elements.stat_boxes || false}
-Callout boxes: ${elements.callout_boxes || false}
-Tooltips: ${elements.tooltips || false}
-Summary card: ${elements.summary_card || false}
-
-Remember each article must end with an Enhanced Summary (Tab)`;
+    const userPrompt = `Objective: Please write a 500 word article on this topic '${title}'. Include engaging elements like tables, stat boxes, callout boxes, tooltips, and a summary card where appropriate. Remember each article must end with an Enhanced Summary (Tab)`;
 
     const systemPrompt = `Formatting
 General

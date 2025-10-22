@@ -2,8 +2,8 @@ import { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { Checkbox } from "@/components/ui/checkbox";
 import { Label } from "@/components/ui/label";
+import { ArrowLeft } from "lucide-react";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from "@/components/ui/dialog";
 import { Sparkles, Loader2 } from "lucide-react";
@@ -12,20 +12,10 @@ import { supabase } from "@/integrations/supabase/client";
 import { Session } from "@supabase/supabase-js";
 import heroImage from "@/assets/hero-image.jpg";
 
-const ARTICLE_ELEMENTS = [
-  { id: "standard_tables", label: "Standard Tables" },
-  { id: "comparison_tables", label: "Comparison Tables" },
-  { id: "stat_boxes", label: "Stat Boxes" },
-  { id: "callout_boxes", label: "Call Out Boxes" },
-  { id: "tooltips", label: "Tooltips" },
-  { id: "summary_card", label: "End Summary Card" },
-];
-
 const ArticleGeneratorMain = () => {
   const navigate = useNavigate();
   const [session, setSession] = useState<Session | null>(null);
   const [title, setTitle] = useState("");
-  const [selectedElements, setSelectedElements] = useState<Record<string, boolean>>({});
   const [isGenerating, setIsGenerating] = useState(false);
   const [isLoadingAuth, setIsLoadingAuth] = useState(true);
   const [showLimitDialog, setShowLimitDialog] = useState(false);
@@ -54,21 +44,9 @@ const ArticleGeneratorMain = () => {
     return () => subscription.unsubscribe();
   }, [navigate]);
 
-  const handleElementToggle = (elementId: string) => {
-    setSelectedElements((prev) => ({
-      ...prev,
-      [elementId]: !prev[elementId],
-    }));
-  };
-
   const handleGenerate = async () => {
     if (!title.trim()) {
       toast.error("Please enter an article title");
-      return;
-    }
-
-    if (Object.values(selectedElements).every((val) => !val)) {
-      toast.error("Please select at least one element");
       return;
     }
 
@@ -81,20 +59,10 @@ const ArticleGeneratorMain = () => {
     setIsGenerating(true);
 
     try {
-      // Prepare all element variables as booleans
-      const elementVariables = ARTICLE_ELEMENTS.reduce(
-        (acc, element) => ({
-          ...acc,
-          [element.id]: selectedElements[element.id] || false,
-        }),
-        {},
-      );
-
       // Call secure edge function
       const { data, error } = await supabase.functions.invoke("trigger-generation", {
         body: {
           title: title.trim(),
-          elements: elementVariables,
         },
       });
 
@@ -165,6 +133,15 @@ const ArticleGeneratorMain = () => {
       <div className="min-h-screen flex items-center justify-center p-6 bg-background">
         <Card className="w-full max-w-2xl">
           <CardHeader className="text-center space-y-3 pb-6">
+            <Button
+              variant="ghost"
+              size="sm"
+              onClick={() => navigate("/article-generator")}
+              className="absolute left-6 top-6"
+            >
+              <ArrowLeft className="w-4 h-4 mr-2" />
+              Back
+            </Button>
             <div className="flex justify-center mb-2">
               <div className="p-3 rounded-full bg-foreground">
                 <Sparkles className="w-6 h-6 text-background" strokeWidth={2} />
@@ -172,7 +149,7 @@ const ArticleGeneratorMain = () => {
             </div>
             <CardTitle className="text-3xl font-semibold tracking-tight">Generate Your Article</CardTitle>
             <CardDescription className="text-base font-normal">
-              Enter your article details and select the elements you'd like to include
+              Enter your article title to generate a comprehensive SEO-optimized article
             </CardDescription>
           </CardHeader>
           <CardContent className="space-y-8">
@@ -186,28 +163,6 @@ const ArticleGeneratorMain = () => {
                 value={title}
                 onChange={(e) => setTitle(e.target.value)}
               />
-            </div>
-
-            <div className="space-y-4">
-              <Label className="text-sm font-medium">Select Elements to Include</Label>
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                {ARTICLE_ELEMENTS.map((element) => (
-                  <div
-                    key={element.id}
-                    className="flex items-center space-x-3 p-4 rounded-xl border border-border bg-card hover:bg-muted/50 transition-all duration-200 cursor-pointer"
-                    onClick={() => handleElementToggle(element.id)}
-                  >
-                    <Checkbox
-                      id={element.id}
-                      checked={selectedElements[element.id] || false}
-                      onCheckedChange={() => handleElementToggle(element.id)}
-                    />
-                    <Label htmlFor={element.id} className="cursor-pointer flex-1 text-sm font-medium leading-tight">
-                      {element.label}
-                    </Label>
-                  </div>
-                ))}
-              </div>
             </div>
 
             <Button onClick={handleGenerate} disabled={isGenerating} className="w-full" size="lg">
