@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { Copy, Loader2 } from "lucide-react";
@@ -11,9 +11,9 @@ const ArticleGeneratorResults = () => {
   const navigate = useNavigate();
   const { generationId } = location.state || {};
   const [html, setHtml] = useState<string | null>(null);
-  const [cssContent, setCssContent] = useState<string>("");
   const [isLoading, setIsLoading] = useState(true);
   const [isLoadingAuth, setIsLoadingAuth] = useState(true);
+  const iframeRef = useRef<HTMLIFrameElement>(null);
 
   // Check authentication
   useEffect(() => {
@@ -113,19 +113,6 @@ const ArticleGeneratorResults = () => {
     };
   }, [generationId, navigate, isLoadingAuth]);
 
-  useEffect(() => {
-    const loadCSS = async () => {
-      try {
-        const cssResponse = await fetch('/style.css');
-        const content = await cssResponse.text();
-        const cleanCSS = content.replace(/<\/?style>/gi, '');
-        setCssContent(cleanCSS);
-      } catch (error) {
-        console.error('Error loading styles:', error);
-      }
-    };
-    loadCSS();
-  }, []);
 
   if (isLoading) {
     return (
@@ -149,11 +136,51 @@ const ArticleGeneratorResults = () => {
   };
 
   const sanitizedHtml = html ? DOMPurify.sanitize(html, {
-    ALLOWED_TAGS: ['p', 'h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'ul', 'ol', 'li', 'a', 'strong', 'em', 'img', 'div', 'span', 'br', 'hr', 'blockquote', 'pre', 'code', 'table', 'thead', 'tbody', 'tr', 'td', 'th', 'caption', 'colgroup', 'svg', 'g', 'path', 'polyline', 'line', 'button', 'details', 'summary'],
-    ALLOWED_ATTR: ['href', 'src', 'alt', 'title', 'class', 'id', 'style', 'colspan', 'rowspan', 'scope', 'role', 'tabindex', 'target', 'rel', 'viewBox', 'fill', 'stroke', 'stroke-width', 'width', 'height', 'aria-label', 'aria-labelledby', 'aria-hidden', 'onclick', 'type'],
+    ALLOWED_TAGS: ['p', 'h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'ul', 'ol', 'li', 'a', 'strong', 'em', 'img', 'div', 'span', 'br', 'hr', 'blockquote', 'pre', 'code', 'table', 'thead', 'tbody', 'tr', 'td', 'th', 'caption', 'colgroup', 'svg', 'g', 'path', 'polyline', 'line', 'button', 'details', 'summary', 'section', 'article', 'header', 'footer', 'main', 'figure', 'figcaption', 'video', 'audio', 'source'],
+    ALLOWED_ATTR: ['href', 'src', 'alt', 'title', 'class', 'id', 'style', 'colspan', 'rowspan', 'scope', 'role', 'tabindex', 'target', 'rel', 'viewBox', 'fill', 'stroke', 'stroke-width', 'width', 'height', 'aria-label', 'aria-labelledby', 'aria-hidden', 'onclick', 'type', 'controls', 'poster', 'playsinline', 'loading', 'decoding', 'fetchpriority'],
     ALLOW_DATA_ATTR: true,
   }) : '';
 
+  const srcDoc = useMemo(() => `<!doctype html>
+  <html lang="en">
+    <head>
+      <meta charset="utf-8" />
+      <meta name="viewport" content="width=device-width, initial-scale=1" />
+      <link rel="stylesheet" href="/style.css" />
+      <base target="_blank" />
+    </head>
+    <body>
+      ${sanitizedHtml}
+    </body>
+  </html>`, [sanitizedHtml]);
+
+  useEffect(() => {
+    const iframe = iframeRef.current;
+    if (!iframe) return;
+
+    const adjust = () => {
+      try {
+        const doc = iframe.contentDocument || iframe.contentWindow?.document;
+        if (!doc) return;
+        const height = Math.max(
+          doc.body.scrollHeight,
+          doc.documentElement.scrollHeight
+        );
+        iframe.style.height = Math.min(height, 3000) + "px";
+      } catch {
+        // ignore
+      }
+    };
+
+    const onLoad = () => adjust();
+    iframe.addEventListener("load", onLoad);
+    const interval = window.setInterval(adjust, 500);
+
+    return () => {
+      iframe.removeEventListener("load", onLoad);
+      window.clearInterval(interval);
+    };
+  }, [srcDoc]);
   return (
     <div className="min-h-screen bg-background p-4">
       <div className="max-w-4xl mx-auto space-y-6 py-8">
@@ -161,10 +188,16 @@ const ArticleGeneratorResults = () => {
           Final HTML Article
         </h1>
         
-        <div className="w-full bg-white rounded-2xl border-2 border-border shadow-lg p-8 overflow-auto">
-          <style dangerouslySetInnerHTML={{ __html: `.article-container { all: initial; } .article-container * { all: revert; } ${cssContent}` }} />
-          <div className="article-container" dangerouslySetInnerHTML={{ __html: sanitizedHtml }} />
-        </div>
+          <div className="w-full bg-white rounded-2xl border-2 border-border shadow-lg p-0 overflow-hidden">
+            <iframe
+              ref={iframeRef}
+              title="Article Preview"
+              srcDoc={srcDoc}
+              sandbox="allow-same-origin allow-popups allow-top-navigation-by-user-activation"
+              className="w-full"
+              style={{ border: '0', height: '600px' }}
+            />
+          </div>
 
         <div className="flex gap-3 justify-center">
           <Button
