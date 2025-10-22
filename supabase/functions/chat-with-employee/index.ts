@@ -12,18 +12,35 @@ serve(async (req) => {
   }
 
   try {
-    const { message, website_url, user_id } = await req.json();
-    
-    if (!message || !website_url || !user_id) {
-      throw new Error("Message, website_url, and user_id are required");
+    // Extract user from JWT token (NEVER trust client-provided user_id)
+    const authHeader = req.headers.get('Authorization');
+    if (!authHeader) {
+      throw new Error('No authorization header');
     }
 
-    console.log("Processing chat message for website:", website_url);
-
+    const token = authHeader.replace('Bearer ', '');
+    
     // Initialize Supabase client
     const supabaseUrl = Deno.env.get('SUPABASE_URL')!;
     const supabaseKey = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!;
     const supabase = createClient(supabaseUrl, supabaseKey);
+
+    // Validate JWT and extract user
+    const { data: { user }, error: authError } = await supabase.auth.getUser(token);
+    
+    if (authError || !user) {
+      throw new Error('Invalid authentication');
+    }
+
+    const user_id = user.id;
+
+    const { message, website_url } = await req.json();
+    
+    if (!message || !website_url) {
+      throw new Error("Message and website_url are required");
+    }
+
+    console.log("Processing chat message for website:", website_url, "user:", user_id);
 
     // Find or create chat session
     const { data: sessions } = await supabase

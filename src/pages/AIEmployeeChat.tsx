@@ -174,7 +174,6 @@ const AIEmployeeChat = () => {
         body: {
           message: "Introduce yourself as an employee of the researched company",
           website_url: websiteUrl,
-          user_id: session?.user.id,
         },
       });
 
@@ -239,7 +238,6 @@ const AIEmployeeChat = () => {
         body: {
           message: userMessage,
           website_url: websiteUrl,
-          user_id: session?.user.id,
         },
       });
 
