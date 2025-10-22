@@ -1,4 +1,4 @@
-import { useEffect, useState, useRef } from "react";
+import { useEffect, useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { Copy, Loader2 } from "lucide-react";
@@ -11,9 +11,9 @@ const ArticleGeneratorResults = () => {
   const navigate = useNavigate();
   const { generationId } = location.state || {};
   const [html, setHtml] = useState<string | null>(null);
+  const [cssContent, setCssContent] = useState<string>("");
   const [isLoading, setIsLoading] = useState(true);
   const [isLoadingAuth, setIsLoadingAuth] = useState(true);
-  const iframeRef = useRef<HTMLIFrameElement>(null);
 
   // Check authentication
   useEffect(() => {
@@ -114,67 +114,18 @@ const ArticleGeneratorResults = () => {
   }, [generationId, navigate, isLoadingAuth]);
 
   useEffect(() => {
-    const injectHTMLWithStyles = async () => {
-      if (!html || !iframeRef.current) return;
-
-      const iframe = iframeRef.current;
-      const iframeDoc = iframe.contentDocument || iframe.contentWindow?.document;
-      
-      if (!iframeDoc) return;
-
+    const loadCSS = async () => {
       try {
-        // Sanitize HTML to prevent XSS attacks
-        const sanitizedHtml = DOMPurify.sanitize(html, {
-          ALLOWED_TAGS: ['p', 'h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'ul', 'ol', 'li', 'a', 'strong', 'em', 'img', 'div', 'span', 'br', 'hr', 'blockquote', 'pre', 'code', 'table', 'thead', 'tbody', 'tr', 'td', 'th'],
-          ALLOWED_ATTR: ['href', 'src', 'alt', 'title', 'class', 'id'],
-          ALLOW_DATA_ATTR: false
-        });
-
-        // Fetch the CSS file
         const cssResponse = await fetch('/style.css');
-        const cssContent = await cssResponse.text();
-        
-        // Remove <style> tags if present in CSS file
-        const cleanCSS = cssContent.replace(/<\/?style>/gi, '');
-
-        // Create full HTML document with injected styles and CSP
-        const fullHTML = `
-          <!DOCTYPE html>
-          <html>
-            <head>
-              <meta charset="UTF-8">
-              <meta name="viewport" content="width=device-width, initial-scale=1.0">
-              <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src * data:; font-src 'self';">
-              <style>
-                body {
-                  margin: 0;
-                  padding: 20px;
-                  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-                  background: white;
-                }
-                ${cleanCSS}
-              </style>
-            </head>
-            <body>
-              ${sanitizedHtml}
-            </body>
-          </html>
-        `;
-
-        iframeDoc.open();
-        iframeDoc.write(fullHTML);
-        iframeDoc.close();
+        const content = await cssResponse.text();
+        const cleanCSS = content.replace(/<\/?style>/gi, '');
+        setCssContent(cleanCSS);
       } catch (error) {
         console.error('Error loading styles:', error);
-        // Fallback: inject HTML without custom styles
-        iframeDoc.open();
-        iframeDoc.write(html);
-        iframeDoc.close();
       }
     };
-
-    injectHTMLWithStyles();
-  }, [html]);
+    loadCSS();
+  }, []);
 
   if (isLoading) {
     return (
@@ -192,27 +143,29 @@ const ArticleGeneratorResults = () => {
   }
 
   const handleCopyHTML = () => {
+    if (!html) return;
     navigator.clipboard.writeText(html);
     toast.success("HTML copied to clipboard!");
   };
 
+  const sanitizedHtml = html ? DOMPurify.sanitize(html, {
+    ALLOWED_TAGS: ['p', 'h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'ul', 'ol', 'li', 'a', 'strong', 'em', 'img', 'div', 'span', 'br', 'hr', 'blockquote', 'pre', 'code', 'table', 'thead', 'tbody', 'tr', 'td', 'th', 'caption', 'colgroup', 'svg', 'g', 'path', 'polyline', 'line', 'button', 'details', 'summary'],
+    ALLOWED_ATTR: ['href', 'src', 'alt', 'title', 'class', 'id', 'style', 'colspan', 'rowspan', 'scope', 'role', 'tabindex', 'target', 'rel', 'viewBox', 'fill', 'stroke', 'stroke-width', 'width', 'height', 'aria-label', 'aria-labelledby', 'aria-hidden', 'onclick', 'type'],
+    ALLOW_DATA_ATTR: true,
+  }) : '';
+
   return (
     <div className="min-h-screen bg-background p-4">
       <div className="max-w-4xl mx-auto space-y-6 py-8">
-        {/* Heading */}
         <h1 className="text-3xl font-bold text-center text-foreground mb-4">
           Final HTML Article
         </h1>
         
-        {/* Article HTML Display */}
-        <iframe
-          ref={iframeRef}
-          sandbox="allow-same-origin"
-          className="w-full min-h-[600px] bg-white rounded-2xl border-2 border-gray-700 shadow-lg"
-          title="Article Preview"
-        />
+        <div className="w-full bg-white rounded-2xl border-2 border-border shadow-lg p-8 overflow-auto">
+          <style dangerouslySetInnerHTML={{ __html: `.article-container { all: initial; } .article-container * { all: revert; } ${cssContent}` }} />
+          <div className="article-container" dangerouslySetInnerHTML={{ __html: sanitizedHtml }} />
+        </div>
 
-        {/* Action Buttons */}
         <div className="flex gap-3 justify-center">
           <Button
             onClick={handleCopyHTML}
