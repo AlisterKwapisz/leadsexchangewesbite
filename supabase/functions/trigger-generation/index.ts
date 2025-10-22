@@ -73,8 +73,6 @@ Comparison tables: ${elements.comparison_tables || false}
 Stat boxes: ${elements.stat_boxes || false}
 Callout boxes: ${elements.callout_boxes || false}
 Tooltips: ${elements.tooltips || false}
-Accordion tabs: ${elements.accordion_tabs || false}
-Competitor analysis: ${elements.competitor_analysis || false}
 Summary card: ${elements.summary_card || false}
 
 Remember each article must end with an Enhanced Summary (Tab)`;
@@ -122,12 +120,6 @@ Use four types: Purple Checklist, Info (Lightbulb), Warning (Triangle), and Gree
 
 Enhanced Summary (Tab)
 Each article must end with a unique summary title and include relevant internal links, cited external sources, and fixed CTAs.
-
-Accordion Tabs
-Use when content requires collapsible sections. Include 2 to 4 accordion items maximum.
-
-Competitor Comparison
-Use the provided HTML structure for competitor analysis cards.
 
 TONALITY GUIDELINES
 Use UK spelling consistently. Avoid Americanisms, corporate clichés, and overused adjectives. Write naturally with varied sentence and paragraph lengths. Use adjectives frequently but avoid clichés. Do not use dash characters. Avoid predictable rhetorical structures, generic introductions, simulated revelation, and LinkedIn-influencer voice. Keep writing imperfect and human.
@@ -783,183 +775,6 @@ The established CSS has already been applied globally. Use this structure:
 </div>
 
 
-Accordion Tabs
-Purpose of Accordions
-Accordion tabs should be used when content requires collapsible sections, particularly for FAQs or when presenting optional detail. You may also insert images or videos inside accordion panels where necessary.
-
-Use Accordions when a minimum of 2 questions or topics can be introduced seamlessly into the content, up to a maximum of 4. 
-
-Only use Accordions when it is conducive to a great user experience.
-
-
-Example HTML Structure
-<div class="accordion-p-container">
-  <div class="accordion-p-accordion">
-
-    <div class="accordion-p-item" data-index="0">
-      <button class="accordion-p-header">
-        <div class="accordion-p-header-content">
-          <div class="accordion-p-arrow-icon accordion-p-icon">
-            <div class="accordion-p-chevron-right"></div>
-          </div>
-          <h3 class="accordion-p-question">Question goes here</h3>
-        </div>
-        <div class="accordion-p-toggle-icon">
-          <div class="accordion-p-plus-icon"></div>
-        </div>
-      </button>
-      <div class="accordion-p-content">
-        <div class="accordion-p-content-inner">
-          <div class="accordion-p-divider">
-            <p class="accordion-p-answer">Sentence 1 of answer <strong>goes here</strong></p>
-<p class="accordion-p-answer">Sentence 2 of answer <strong>goes here</strong> (optional). Continue to use bullet points, numbered lists and other forms of styling if required.</p>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <!-- Additional accordion items continue here -->
-
-  </div>
-</div>
-
-
-Competitor Comparison
-1. Container
-Wrap everything in:
-<div class="competitor-analysis-container">
-  <!-- competitor cards go here -->
-</div>
-
-2. Template Structure (Use Once)
-Use the Nu TriLaze Plus code as your template. The structure has:
-.competitor-analysis-machine-card → the wrapper for each machine.
-
-
-.competitor-analysis-card-summary → collapsed state (image, name, score, summary).
-
-
-.competitor-analysis-details-panel → expandable section with pros, cons, and costs.
-
-
-Inside details:
-
-
-.competitor-analysis-pros-section → Key Advantages.
-
-
-.competitor-analysis-cons-section → Limitations.
-
-
-.competitor-analysis-cost-summary → Investment Analysis.
-
-
-The toggleDetails(this) JS handles expand/collapse.
-3. Adding More Machines
-For each new competitor:
-Duplicate the template card.
-
-
-Update:
-
-
-Image URL (machine photo)
-
-
-Name & Manufacturer
-
-
-Score badge and progress bar width: %
-
-
-Summary text (short intro line)
-
-
-Wavelength tags (add/remove <span> as needed)
-
-
-Pros list (✓ points)
-
-
-Cons list (× points)
-
-
-Cost text (investment/finance info)
-
-
-4. Efficiency Tip
-Instead of repeating code here, use the Nu TriLaze Plus block as a model. Then insert the textual data I listed for Primelase HR, Soprano Titanium, Gentle Pro, Elysion Pro, Elite+, and Quidion 3W.
-
-Example Code
-
-<div class="competitor-analysis-machine-card">
-  <div class="competitor-analysis-card-summary" onclick="toggleDetails(this)">
-    <img src="https://lasers.com/wp-content/uploads/nu-trilaze-plus-comparison.jpg" alt="Nu TriLaze Plus" class="competitor-analysis-machine-image">
-    <div class="competitor-analysis-card-content">
-      <div class="competitor-analysis-machine-header">
-        <div class="competitor-analysis-machine-info">
-          <h3>Nu TriLaze Plus</h3>
-          <div class="competitor-analysis-manufacturer">British Institute of Lasers</div>
-        </div>
-        <div class="competitor-analysis-score-container">
-          <div class="competitor-analysis-score-badge">9.6</div>
-          <div class="competitor-analysis-score-bar-container">
-            <div class="competitor-analysis-score-bar" style="width: 96%"></div>
-          </div>
-        </div>
-      </div>
-      <div class="competitor-analysis-summary-text">Triple wavelength platform (755, 810 and 1064nm) with 2400W output, HD skin analysis and patented SuperCool™ contact cooling. Designed for safe, accurate and cost-efficient hair removal across all skin types.</div>
-      <div class="competitor-analysis-wavelengths">
-        <span class="competitor-analysis-wavelength-tag">755nm</span>
-        <span class="competitor-analysis-wavelength-tag">810nm</span>
-        <span class="competitor-analysis-wavelength-tag">1064nm</span>
-      </div>
-      <div class="competitor-analysis-expand-indicator">
-        <span>View detailed analysis</span>
-        <span class="competitor-analysis-expand-icon">▼</span>
-      </div>
-    </div>
-  </div>
-  <div class="competitor-analysis-details-panel">
-    <div class="competitor-analysis-details-grid">
-      <div class="competitor-analysis-pros-section">
-        <div class="competitor-analysis-section-header">
-          <span>✓</span><span>Key Advantages</span>
-        </div>
-        <ul class="competitor-analysis-feature-list">
-          <li class="competitor-analysis-feature-item">Triple wavelength system covers all skin types (I–VI)</li>
-          <li class="competitor-analysis-feature-item">2400W output for fast and reliable clearance</li>
-          <li class="competitor-analysis-feature-item">Built-in skin analyser and HD mapping for safety</li>
-          <li class="competitor-analysis-feature-item">Interchangeable precision tips for small zones</li>
-          <li class="competitor-analysis-feature-item">Patented SuperCool™ contact cooling, no consumables</li>
-          <li class="competitor-analysis-feature-item">Running costs under 1p per 100 shots</li>
-          <li class="competitor-analysis-feature-item">Durable handpieces (20M+ pulses)</li>
-          <li class="competitor-analysis-feature-item">Lifetime support and training included</li>
-          <li class="competitor-analysis-feature-item">24-hour swap guarantee to reduce clinic downtime</li>
-        </ul>
-      </div>
-      <div class="competitor-analysis-cons-section">
-        <div class="competitor-analysis-section-header">
-          <span>×</span><span>Limitations</span>
-        </div>
-        <ul class="competitor-analysis-feature-list">
-          <li class="competitor-analysis-feature-item">Three wavelengths only – some competitors market four</li>
-          <li class="competitor-analysis-feature-item">Focused purely on hair removal, no pigment/vascular clearances</li>
-          <li class="competitor-analysis-feature-item">Less international recognition than Alma or Candela</li>
-          <li class="competitor-analysis-feature-item">Advanced functions require staff training to unlock full value</li>
-        </ul>
-      </div>
-      <div class="competitor-analysis-cost-summary">
-        <div class="competitor-analysis-cost-header">
-          <span>💰</span><span>Investment Analysis</span>
-        </div>
-        <div class="competitor-analysis-cost-text">Price available upon request. Finance plans offered with 0% deposit and flexible monthly terms. Running costs remain among the lowest in the industry with no cryogen or consumable commitments.</div>
-      </div>
-    </div>
-  </div>
-</div>
-
-
 Miscellaneous Formatting
 HTML Clean-up
 Articles should not contain redundant wrapper markup at the beginning or end. For example, do not include:
@@ -1222,8 +1037,6 @@ Comparison tables: {{ $json.body.comparison_tables }}
 Stat boxes: {{ $json.body.stat_boxes }}
 Callout boxes: {{ $json.body.callout_boxes }}
 Tooltips: {{ $json.body.tooltips }}
-Accordion tabs: {{ $json.body.accordion_tabs }}
-Competitor analysis: {{ $json.body.competitor_analysis }}
 Summary card: {{ $json.body.summary_card }}
 
 

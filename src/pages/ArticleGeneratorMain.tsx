@@ -18,8 +18,6 @@ const ARTICLE_ELEMENTS = [
   { id: "stat_boxes", label: "Stat Boxes" },
   { id: "callout_boxes", label: "Call Out Boxes" },
   { id: "tooltips", label: "Tooltips" },
-  { id: "accordion_tabs", label: "Accordion Tabs" },
-  { id: "competitor_analysis", label: "Competitor Analysis Cards" },
   { id: "summary_card", label: "End Summary Card" },
 ];
 
