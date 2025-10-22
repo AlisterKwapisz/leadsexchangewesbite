@@ -2,37 +2,40 @@ import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.76.1";
 
 const corsHeaders = {
-  'Access-Control-Allow-Origin': '*',
-  'Access-Control-Allow-Headers': 'authorization, x-client-info, apikey, content-type',
+  "Access-Control-Allow-Origin": "*",
+  "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type",
 };
 
 serve(async (req) => {
-  if (req.method === 'OPTIONS') {
+  if (req.method === "OPTIONS") {
     return new Response(null, { headers: corsHeaders });
   }
 
   try {
     const { title, elements } = await req.json();
-    
+
     if (!title || !elements) {
       throw new Error("Title and elements are required");
     }
 
     // Get auth header
-    const authHeader = req.headers.get('Authorization');
+    const authHeader = req.headers.get("Authorization");
     if (!authHeader) {
       throw new Error("No authorization header");
     }
 
     // Initialize Supabase client
-    const supabaseUrl = Deno.env.get('SUPABASE_URL')!;
-    const supabaseKey = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!;
+    const supabaseUrl = Deno.env.get("SUPABASE_URL")!;
+    const supabaseKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
     const supabase = createClient(supabaseUrl, supabaseKey);
 
     // Get user from auth header
-    const token = authHeader.replace('Bearer ', '');
-    const { data: { user }, error: authError } = await supabase.auth.getUser(token);
-    
+    const token = authHeader.replace("Bearer ", "");
+    const {
+      data: { user },
+      error: authError,
+    } = await supabase.auth.getUser(token);
+
     if (authError || !user) {
       throw new Error("Invalid authentication");
     }
@@ -41,7 +44,7 @@ serve(async (req) => {
 
     // Create generation record
     const { data: generation, error: insertError } = await supabase
-      .from('article_generations')
+      .from("article_generations")
       .insert({
         user_id: user.id,
         title: title,
@@ -135,30 +138,30 @@ External Links
 Include 1 to 4 external links per article in the Sources section of the footer summary. Use superscript numbers for in-text citations. Never link to competitors.`;
 
     // Call Lovable AI to generate the article
-    const LOVABLE_API_KEY = Deno.env.get('LOVABLE_API_KEY');
+    const LOVABLE_API_KEY = Deno.env.get("LOVABLE_API_KEY");
     if (!LOVABLE_API_KEY) {
-      throw new Error('LOVABLE_API_KEY not configured');
+      throw new Error("LOVABLE_API_KEY not configured");
     }
 
     console.log("Calling Lovable AI...");
 
-    const aiResponse = await fetch('https://ai.gateway.lovable.dev/v1/chat/completions', {
-      method: 'POST',
+    const aiResponse = await fetch("https://ai.gateway.lovable.dev/v1/chat/completions", {
+      method: "POST",
       headers: {
-        'Authorization': `Bearer ${LOVABLE_API_KEY}`,
-        'Content-Type': 'application/json',
+        Authorization: `Bearer ${LOVABLE_API_KEY}`,
+        "Content-Type": "application/json",
       },
       body: JSON.stringify({
-        model: 'google/gemini-2.5-flash',
+        model: "openai/gpt-5",
         messages: [
           {
-            role: 'system',
-            content: systemPrompt
+            role: "system",
+            content: systemPrompt,
           },
           {
-            role: 'user',
-            content: userPrompt
-          }
+            role: "user",
+            content: userPrompt,
+          },
         ],
       }),
     });
@@ -176,12 +179,12 @@ Include 1 to 4 external links per article in the Sources section of the footer s
 
     // Update the generation with the HTML and mark as good
     const { error: updateError } = await supabase
-      .from('article_generations')
+      .from("article_generations")
       .update({
         html: generatedHtml,
-        intent: 'good',
+        intent: "good",
       })
-      .eq('id', generation.id);
+      .eq("id", generation.id);
 
     if (updateError) {
       console.error("Error updating generation:", updateError);
@@ -191,23 +194,19 @@ Include 1 to 4 external links per article in the Sources section of the footer s
     console.log("Successfully updated generation");
 
     return new Response(
-      JSON.stringify({ 
-        success: true, 
-        generation_id: generation.id 
+      JSON.stringify({
+        success: true,
+        generation_id: generation.id,
       }),
-      { 
-        headers: { ...corsHeaders, 'Content-Type': 'application/json' } 
-      }
+      {
+        headers: { ...corsHeaders, "Content-Type": "application/json" },
+      },
     );
-
   } catch (error: any) {
-    console.error('Error in trigger-generation:', error);
-    return new Response(
-      JSON.stringify({ error: error.message }),
-      { 
-        status: 500,
-        headers: { ...corsHeaders, 'Content-Type': 'application/json' } 
-      }
-    );
+    console.error("Error in trigger-generation:", error);
+    return new Response(JSON.stringify({ error: error.message }), {
+      status: 500,
+      headers: { ...corsHeaders, "Content-Type": "application/json" },
+    });
   }
 });
