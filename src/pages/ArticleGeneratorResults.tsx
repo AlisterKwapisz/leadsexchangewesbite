@@ -125,9 +125,9 @@ const ArticleGeneratorResults = () => {
       try {
         // Sanitize HTML to prevent XSS attacks
         const sanitizedHtml = DOMPurify.sanitize(html, {
-          ALLOWED_TAGS: ['p', 'h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'ul', 'ol', 'li', 'a', 'strong', 'em', 'img', 'div', 'span', 'br', 'hr', 'blockquote', 'pre', 'code', 'table', 'thead', 'tbody', 'tr', 'td', 'th'],
-          ALLOWED_ATTR: ['href', 'src', 'alt', 'title', 'class', 'id'],
-          ALLOW_DATA_ATTR: false
+          ALLOWED_TAGS: ['p', 'h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'ul', 'ol', 'li', 'a', 'strong', 'em', 'img', 'div', 'span', 'br', 'hr', 'blockquote', 'pre', 'code', 'table', 'thead', 'tbody', 'tr', 'td', 'th', 'caption', 'colgroup', 'svg', 'g', 'path', 'polyline', 'line'],
+          ALLOWED_ATTR: ['href', 'src', 'alt', 'title', 'class', 'id', 'style', 'colspan', 'rowspan', 'scope', 'role', 'tabindex', 'target', 'rel', 'viewBox', 'fill', 'stroke', 'stroke-width', 'width', 'height', 'aria-label', 'aria-labelledby', 'aria-hidden'],
+          ALLOW_DATA_ATTR: true
         });
 
         // Fetch the CSS file
@@ -137,14 +137,14 @@ const ArticleGeneratorResults = () => {
         // Remove <style> tags if present in CSS file
         const cleanCSS = cssContent.replace(/<\/?style>/gi, '');
 
-        // Create full HTML document with injected styles and CSP
+        // Create full HTML document with injected styles, CSP, and interactive scripts
         const fullHTML = `
           <!DOCTYPE html>
           <html>
             <head>
               <meta charset="UTF-8">
               <meta name="viewport" content="width=device-width, initial-scale=1.0">
-              <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src * data:; font-src 'self';">
+              <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src * data:; font-src 'self';">
               <style>
                 body {
                   margin: 0;
@@ -154,6 +154,36 @@ const ArticleGeneratorResults = () => {
                 }
                 ${cleanCSS}
               </style>
+              <script>
+                function setIndicators(container, index) {
+                  const indicators = container.parentElement?.parentElement?.querySelectorAll('.standard-table-carousel-dot');
+                  if (indicators) indicators.forEach((dot, i) => dot.classList.toggle('active', i === index));
+                }
+                function goToSlide(id, index) {
+                  const container = document.getElementById(id);
+                  if (!container) return;
+                  container.style.transform = 'translateX(' + (-index * 100) + '%)';
+                  container.dataset.index = String(index);
+                  setIndicators(container, index);
+                }
+                function moveCarousel(id, direction) {
+                  const container = document.getElementById(id);
+                  if (!container) return;
+                  const total = container.children.length;
+                  const current = parseInt(container.dataset.index || '0', 10);
+                  const next = Math.max(0, Math.min(current + direction, total - 1));
+                  goToSlide(id, next);
+                }
+                function toggleDetails(summaryEl) {
+                  const panel = summaryEl?.parentElement?.querySelector('.competitor-analysis-details-panel');
+                  if (!panel) return;
+                  panel.style.display = panel.style.display === 'block' ? 'none' : 'block';
+                }
+                // Harden external links
+                document.addEventListener('DOMContentLoaded', function() {
+                  Array.from(document.querySelectorAll('a[target="_blank"]')).forEach(a => a.setAttribute('rel','noopener'));
+                });
+              </script>
             </head>
             <body>
               ${sanitizedHtml}
@@ -207,7 +237,7 @@ const ArticleGeneratorResults = () => {
         {/* Article HTML Display */}
         <iframe
           ref={iframeRef}
-          sandbox="allow-same-origin"
+          sandbox="allow-same-origin allow-scripts"
           className="w-full min-h-[600px] bg-white rounded-2xl border-2 border-gray-700 shadow-lg"
           title="Article Preview"
         />
