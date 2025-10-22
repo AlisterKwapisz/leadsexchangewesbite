@@ -59,26 +59,80 @@ serve(async (req) => {
 
     console.log("Created generation record:", generation.id);
 
-    // Build prompt based on selected elements
-    const selectedElements = Object.entries(elements)
-      .filter(([_, value]) => value === true)
-      .map(([key]) => key.replace(/_/g, ' '));
+    // Build user prompt
+    const userPrompt = `Objective
+Please write a 500 word article on this topic '${title}'
 
-    const prompt = `Write a comprehensive, SEO-optimized article about: "${title}"
+The only elements you should include are:
 
-Include the following elements in your article:
-${selectedElements.map(el => `- ${el}`).join('\n')}
+Standard tables: ${elements.standard_tables || false}
+Comparison tables: ${elements.comparison_tables || false}
+Stat boxes: ${elements.stat_boxes || false}
+Callout boxes: ${elements.callout_boxes || false}
+Tooltips: ${elements.tooltips || false}
+Accordion tabs: ${elements.accordion_tabs || false}
+Competitor analysis: ${elements.competitor_analysis || false}
+Summary card: ${elements.summary_card || false}
 
-Format the article as clean HTML with:
-- Proper heading hierarchy (h2, h3)
-- Semantic HTML structure
-- Tables where appropriate (use standard HTML tables with classes)
-- Callout boxes using div elements with appropriate classes
-- Stats boxes with emphasis
-- Clear formatting and spacing
-- Professional styling classes
+Remember each article must end with an Enhanced Summary (Tab)`;
 
-Make the article informative, engaging, and well-structured. The HTML should be ready to render on a webpage.`;
+    const systemPrompt = `Formatting
+General
+Produce the output in HTML format.
+Anything that is really important must be wrapped in the span class darkpink. This can include phrases or words. Around 5-7% of ordinary paragraph text should be emphasised this way.
+For anything moderately important, use <strong> or <i>. This can include phrases or words. Around 10-12% of ordinary paragraph text should be emphasised this way.
+Ensure that each paragraph is wrapped in <p>...</p>
+Avoid having more than two paragraphs appearing back to back within any given section.
+Before the start of any H2, include this HTML which creates some spacing: <div style="height: 30px;"></div>
+Do not add this padding if a section ends with a video (videos already provide spacing).
+Ensure sections are varied in terms of styling.
+Avoid using hyphens altogether. Replace them with other forms of punctuation (commas, colons, or semi-colons).
+
+Headers
+Always include H2's, H3's and occasionally H4's.
+Ensure a logical structure, for example H2, H3, H3 H3, H2, H3, H4, H4, H3, H4, H4. Do not jump from H2 to H4's.
+Do not start the article with a header.
+All H2 headers must be wrapped in the span class darkblue.
+All H3 headers must be wrapped in the span class blue (unless it comes into conflict with numbered headers, in which case let that take priority).
+
+Numbered Headers
+This rule only applies when incorporating Header 3's, and the H3's are structured as numbered steps. Use the .bl-step block as a template for each step.
+
+Bullet and Number Lists
+Use bullet points and numbered lists wherever relevant.
+Bullet or numbered lists must begin with a span class="darkeraqua" when the list item begins with bold text.
+
+Tables
+Use standard tables with carousel functionality for mobile. Follow the provided HTML structure for 3 and 4 column tables.
+
+Comparison Tables
+Use comparison tables for binary format presentations like pros and cons. Follow the provided HTML structure.
+
+ToolTips
+Use tooltips for complex terminology. Include between 3 to 7 tooltips per article. Follow the provided HTML structure.
+
+Stat Boxes
+Use stat boxes to highlight numerical data or key points. Aim for one or two per article.
+
+Call Out Boxes
+Use four types: Purple Checklist, Info (Lightbulb), Warning (Triangle), and Green Search. Never place two callouts back-to-back.
+
+Enhanced Summary (Tab)
+Each article must end with a unique summary title and include relevant internal links, cited external sources, and fixed CTAs.
+
+Accordion Tabs
+Use when content requires collapsible sections. Include 2 to 4 accordion items maximum.
+
+Competitor Comparison
+Use the provided HTML structure for competitor analysis cards.
+
+TONALITY GUIDELINES
+Use UK spelling consistently. Avoid Americanisms, corporate clichés, and overused adjectives. Write naturally with varied sentence and paragraph lengths. Use adjectives frequently but avoid clichés. Do not use dash characters. Avoid predictable rhetorical structures, generic introductions, simulated revelation, and LinkedIn-influencer voice. Keep writing imperfect and human.
+
+Banned words and expressions: conclusion, overall, embark, delve, realm, elevate, labyrinth, unveil, metamorphosis, meticulous, revolutionise, tapestry, seamlessly, bustle, meticulously crafted, aims to shed light, dripping with sarcasm, renewed sense of purpose, commitment to excellence, paving the way for the future, highlights the significance, study shed light on, provides valuable insights, plays a crucial role, at the end of the day, let's dive in, today's fast-paced world.
+
+External Links
+Include 1 to 4 external links per article in the Sources section of the footer summary. Use superscript numbers for in-text citations. Never link to competitors.`;
 
     // Call Lovable AI to generate the article
     const LOVABLE_API_KEY = Deno.env.get('LOVABLE_API_KEY');
@@ -99,11 +153,11 @@ Make the article informative, engaging, and well-structured. The HTML should be 
         messages: [
           {
             role: 'system',
-            content: 'You are an expert content writer specializing in creating comprehensive, SEO-optimized articles with rich HTML formatting. Always output clean, semantic HTML.'
+            content: systemPrompt
           },
           {
             role: 'user',
-            content: prompt
+            content: userPrompt
           }
         ],
       }),
