@@ -64,7 +64,7 @@ serve(async (req) => {
 
     // Build user prompt
     const userPrompt = `Objective
-Please write a 500 word article on this topic '${title}'
+Please write a 1000 word article on this topic '${title}'
 
 The only elements you should include are:
 
