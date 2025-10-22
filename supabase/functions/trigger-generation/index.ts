@@ -1053,6 +1053,10 @@ Example code:
           <li class="summary-link-item">
 ...`,
           },
+          {
+            role: "user",
+            content: userPrompt,
+          },
         ],
       }),
     });
