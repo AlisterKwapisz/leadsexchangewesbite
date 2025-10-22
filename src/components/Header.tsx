@@ -19,6 +19,7 @@ const Header = () => {
 
   const toolsItems = [
     { name: "SEO HTML Article Generator", href: "https://article-generator.bfyautomation.com/" },
+    { name: "AI Employee Generator", href: "https://ai-employee-maker.bfyautomation.com/" },
   ];
 
   return (
@@ -49,12 +50,7 @@ const Header = () => {
               <DropdownMenuContent align="end" className="min-w-[240px]">
                 {toolsItems.map((item) => (
                   <DropdownMenuItem key={item.name} asChild>
-                    <a
-                      href={item.href}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="cursor-pointer"
-                    >
+                    <a href={item.href} target="_blank" rel="noopener noreferrer" className="cursor-pointer">
                       {item.name}
                     </a>
                   </DropdownMenuItem>
@@ -84,11 +80,7 @@ const Header = () => {
             onClick={() => setIsMenuOpen(!isMenuOpen)}
             aria-label="Toggle navigation menu"
           >
-            {isMenuOpen ? (
-              <X className="h-6 w-6" />
-            ) : (
-              <Menu className="h-6 w-6" />
-            )}
+            {isMenuOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
           </button>
         </div>
 
