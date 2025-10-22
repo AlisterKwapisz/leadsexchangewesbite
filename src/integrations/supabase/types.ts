@@ -17,7 +17,7 @@ export type Database = {
       article_generations: {
         Row: {
           created_at: string | null
-          elements: Json
+          elements: Json | null
           html: string | null
           id: string
           intent: string | null
@@ -26,7 +26,7 @@ export type Database = {
         }
         Insert: {
           created_at?: string | null
-          elements: Json
+          elements?: Json | null
           html?: string | null
           id?: string
           intent?: string | null
@@ -35,7 +35,7 @@ export type Database = {
         }
         Update: {
           created_at?: string | null
-          elements?: Json
+          elements?: Json | null
           html?: string | null
           id?: string
           intent?: string | null
