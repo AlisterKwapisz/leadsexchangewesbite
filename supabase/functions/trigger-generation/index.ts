@@ -62,20 +62,33 @@ serve(async (req) => {
 
     console.log("Created generation record:", generation.id);
 
-    // Build user prompt
+    // Build list of selected elements
+    const selectedElements = [];
+    const elementLabels = {
+      standard_tables: "Standard tables",
+      comparison_tables: "Comparison tables",
+      stat_boxes: "Stat boxes",
+      callout_boxes: "Callout boxes",
+      tooltips: "Tooltips",
+      accordion_tabs: "Accordion tabs",
+      competitor_analysis: "Competitor analysis",
+      summary_card: "Summary card"
+    };
+
+    for (const [key, value] of Object.entries(elements)) {
+      if (value === true && elementLabels[key as keyof typeof elementLabels]) {
+        selectedElements.push(elementLabels[key as keyof typeof elementLabels]);
+      }
+    }
+
+    // Build user prompt with only selected elements
     const userPrompt = `Objective
 Please write a 1000 word article on this topic '${title}'
 
-The only elements you should include are:
+You MUST include these elements in the article:
+${selectedElements.map(el => `- ${el}`).join('\n')}
 
-Standard tables: ${elements.standard_tables || false}
-Comparison tables: ${elements.comparison_tables || false}
-Stat boxes: ${elements.stat_boxes || false}
-Callout boxes: ${elements.callout_boxes || false}
-Tooltips: ${elements.tooltips || false}
-Accordion tabs: ${elements.accordion_tabs || false}
-Competitor analysis: ${elements.competitor_analysis || false}
-Summary card: ${elements.summary_card || false}
+Do NOT include any other elements beyond those listed above.
 
 Remember each article must end with an Enhanced Summary (Tab)`;
 
