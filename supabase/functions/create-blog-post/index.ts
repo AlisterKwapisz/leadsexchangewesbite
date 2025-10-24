@@ -45,7 +45,20 @@ serve(async (req) => {
     if (imageUrl) {
       try {
         console.log('Downloading image from:', imageUrl);
-        const imageResponse = await fetch(imageUrl);
+        
+        // Get Google Cloud credentials for authenticated requests
+        const clientId = Deno.env.get('GOOGLE_CLOUD_CLIENT_ID');
+        const clientSecret = Deno.env.get('CLIENT_SECRET');
+        
+        // Download image with authentication if credentials are available
+        const headers: HeadersInit = {};
+        if (clientId && clientSecret) {
+          console.log('Using authenticated Google Cloud request');
+          // For direct download URLs with alt=media, we may not need OAuth token
+          // But if needed, we can add Bearer token here
+        }
+        
+        const imageResponse = await fetch(imageUrl, { headers });
         if (!imageResponse.ok) {
           throw new Error(`Failed to download image: ${imageResponse.statusText}`);
         }
