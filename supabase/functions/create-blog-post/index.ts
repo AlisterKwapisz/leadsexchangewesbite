@@ -29,20 +29,33 @@ serve(async (req) => {
       );
     }
 
-    const payload: BlogPostPayload = await req.json();
-    console.log('Received blog post creation request:', { title: payload.title });
+    // Get API key from headers BEFORE parsing body
+    const apiKeyHeaderCandidates = ['api-key', 'API-KEY', 'x-api-key', 'X-API-KEY'];
+    let apiKey = '';
+    for (const h of apiKeyHeaderCandidates) {
+      const v = req.headers.get(h);
+      if (v) { apiKey = v.trim(); break; }
+    }
 
-    // Get API key from headers
-    const apiKey = req.headers.get('API-KEY') || req.headers.get('api-key');
-    
+    const expectedKey = N8N_API_KEY.trim();
+    const mask = (k: string) => (k && k.length >= 4) ? `${k.slice(0,2)}***${k.slice(-2)}` : 'undefined';
+
     // Verify API key
-    if (!apiKey || apiKey !== N8N_API_KEY) {
-      console.error('Invalid API key provided');
+    if (!apiKey || apiKey !== expectedKey) {
+      console.error('Unauthorized request: API key missing or does not match', {
+        providedHeader: apiKey ? 'present' : 'missing',
+        providedKeyPreview: mask(apiKey),
+        expectedKeyPreview: mask(expectedKey),
+      });
       return new Response(
         JSON.stringify({ error: 'Unauthorized' }),
         { status: 401, headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
       );
     }
+
+    // Parse and validate payload AFTER auth passes
+    const payload: BlogPostPayload = await req.json();
+    console.log('Received blog post creation request:', { title: payload?.title });
 
     // Validate required fields
     if (!payload.title || !payload.content) {
