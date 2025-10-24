@@ -7,4 +7,4 @@ verify_jwt = true
 verify_jwt = true
 
 [functions.create-blog-post]
-verify_jwt = true
+verify_jwt = false
