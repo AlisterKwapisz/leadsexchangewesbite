@@ -19,41 +19,39 @@ serve(async (req) => {
   }
 
   try {
-    const N8N_API_KEY = Deno.env.get('N8N_API_KEY');
-    
-    if (!N8N_API_KEY) {
-      console.error('N8N_API_KEY not configured');
+    // Get authorization header
+    const authHeader = req.headers.get('Authorization');
+    if (!authHeader) {
       return new Response(
-        JSON.stringify({ error: 'Server configuration error' }),
-        { status: 500, headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
+        JSON.stringify({ error: 'Missing authorization header' }),
+        { status: 401, headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
       );
     }
 
-    // Get API key from headers BEFORE parsing body
-    const apiKeyHeaderCandidates = ['api-key', 'API-KEY', 'x-api-key', 'X-API-KEY'];
-    let apiKey = '';
-    for (const h of apiKeyHeaderCandidates) {
-      const v = req.headers.get(h);
-      if (v) { apiKey = v.trim(); break; }
-    }
+    // Create Supabase client with user's auth
+    const supabaseUrl = Deno.env.get('SUPABASE_URL')!;
+    const supabaseServiceKey = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!;
+    const supabase = createClient(supabaseUrl, supabaseServiceKey, {
+      global: {
+        headers: {
+          Authorization: authHeader,
+        },
+      },
+    });
 
-    const expectedKey = N8N_API_KEY.trim();
-    const mask = (k: string) => (k && k.length >= 4) ? `${k.slice(0,2)}***${k.slice(-2)}` : 'undefined';
-
-    // Verify API key
-    if (!apiKey || apiKey !== expectedKey) {
-      console.error('Unauthorized request: API key missing or does not match', {
-        providedHeader: apiKey ? 'present' : 'missing',
-        providedKeyPreview: mask(apiKey),
-        expectedKeyPreview: mask(expectedKey),
-      });
+    // Verify user authentication
+    const { data: { user }, error: authError } = await supabase.auth.getUser();
+    if (authError || !user) {
+      console.error('Authentication error:', authError);
       return new Response(
         JSON.stringify({ error: 'Unauthorized' }),
         { status: 401, headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
       );
     }
 
-    // Parse and validate payload AFTER auth passes
+    console.log('Authenticated user:', user.id);
+
+    // Parse and validate payload
     const payload: BlogPostPayload = await req.json();
     console.log('Received blog post creation request:', { title: payload?.title });
 
@@ -64,11 +62,6 @@ serve(async (req) => {
         { status: 400, headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
       );
     }
-
-    // Create Supabase client with service role key for admin operations
-    const supabaseUrl = Deno.env.get('SUPABASE_URL')!;
-    const supabaseServiceKey = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!;
-    const supabase = createClient(supabaseUrl, supabaseServiceKey);
 
     // Generate slug from title
     let baseSlug = payload.title
