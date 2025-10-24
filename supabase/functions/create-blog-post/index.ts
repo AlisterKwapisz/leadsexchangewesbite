@@ -24,12 +24,23 @@ serve(async (req) => {
     const supabaseServiceKey = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!;
     const supabase = createClient(supabaseUrl, supabaseServiceKey);
 
-    // Parse and validate payload
-    const payload: BlogPostPayload = await req.json();
-    console.log('Received blog post creation request:', { title: payload?.title });
+    // Parse multipart form data
+    const formData = await req.formData();
+    const title = formData.get('title') as string;
+    const featured_image_url = formData.get('featured_image_url') as string | null;
+    
+    // Get the content from the uploaded file
+    const contentFile = formData.get('content') as File;
+    let content = '';
+    
+    if (contentFile) {
+      content = await contentFile.text();
+    }
+
+    console.log('Received blog post creation request:', { title, hasContent: !!content });
 
     // Validate required fields
-    if (!payload.title || !payload.content) {
+    if (!title || !content) {
       return new Response(
         JSON.stringify({ error: 'Missing required fields: title and content' }),
         { status: 400, headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
@@ -37,7 +48,7 @@ serve(async (req) => {
     }
 
     // Generate slug from title
-    let baseSlug = payload.title
+    let baseSlug = title
       .toLowerCase()
       .replace(/[^a-z0-9]+/g, '-')
       .replace(/^-+|-+$/g, '');
@@ -68,9 +79,9 @@ serve(async (req) => {
     const { data, error } = await supabase
       .from('blog_posts')
       .insert({
-        title: payload.title,
-        content: payload.content,
-        featured_image_url: payload.featured_image_url || null,
+        title: title,
+        content: content,
+        featured_image_url: featured_image_url || null,
         slug: slug,
         is_published: true,
       })
