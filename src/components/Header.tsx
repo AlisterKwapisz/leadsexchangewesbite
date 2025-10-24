@@ -39,9 +39,9 @@ const Header = () => {
   };
 
   const navItems = [
-    { name: "Our Guarantee", href: "/guarantee" },
-    { name: "Testimonials", href: "/testimonials" },
-    { name: "Contact", href: "/contact" },
+    { name: "Our Guarantee", href: "#guarantee" },
+    { name: "Testimonials", href: "#testimonials" },
+    { name: "Contact", href: "#contact" },
     { name: "Partners", href: "/partners" },
     { name: "Blog", href: "/blog" },
   ];
