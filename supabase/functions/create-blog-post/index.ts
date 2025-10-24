@@ -50,12 +50,41 @@ serve(async (req) => {
         const clientId = Deno.env.get('GOOGLE_CLOUD_CLIENT_ID');
         const clientSecret = Deno.env.get('CLIENT_SECRET');
         
-        // Download image with authentication if credentials are available
-        const headers: HeadersInit = {};
+        // Get OAuth access token for Google Cloud Storage
+        let accessToken: string | null = null;
         if (clientId && clientSecret) {
-          console.log('Using authenticated Google Cloud request');
-          // For direct download URLs with alt=media, we may not need OAuth token
-          // But if needed, we can add Bearer token here
+          try {
+            console.log('Fetching OAuth access token for Google Cloud Storage');
+            const tokenResponse = await fetch('https://oauth2.googleapis.com/token', {
+              method: 'POST',
+              headers: {
+                'Content-Type': 'application/x-www-form-urlencoded',
+              },
+              body: new URLSearchParams({
+                client_id: clientId,
+                client_secret: clientSecret,
+                grant_type: 'client_credentials',
+                scope: 'https://www.googleapis.com/auth/devstorage.read_only',
+              }),
+            });
+            
+            if (tokenResponse.ok) {
+              const tokenData = await tokenResponse.json();
+              accessToken = tokenData.access_token;
+              console.log('Successfully obtained access token');
+            } else {
+              console.error('Failed to obtain access token:', await tokenResponse.text());
+            }
+          } catch (error) {
+            console.error('Error fetching access token:', error);
+          }
+        }
+        
+        // Download image with authentication if available
+        const headers: HeadersInit = {};
+        if (accessToken) {
+          headers['Authorization'] = `Bearer ${accessToken}`;
+          console.log('Using authenticated request with OAuth token');
         }
         
         const imageResponse = await fetch(imageUrl, { headers });
