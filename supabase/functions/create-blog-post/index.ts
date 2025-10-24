@@ -27,7 +27,7 @@ serve(async (req) => {
     // Parse multipart form data
     const formData = await req.formData();
     const title = formData.get('title') as string;
-    const featured_image_url = formData.get('featured_image_url') as string | null;
+    const imageUrl = formData.get('featured_image_url') as string | null;
     
     // Get the content from the uploaded file
     const contentFile = formData.get('content') as File;
@@ -37,7 +37,49 @@ serve(async (req) => {
       content = await contentFile.text();
     }
 
-    console.log('Received blog post creation request:', { title, hasContent: !!content });
+    console.log('Received blog post creation request:', { title, hasContent: !!content, hasImageUrl: !!imageUrl });
+
+    // Download and store the image if provided
+    let featured_image_url: string | null = null;
+    
+    if (imageUrl) {
+      try {
+        console.log('Downloading image from:', imageUrl);
+        const imageResponse = await fetch(imageUrl);
+        if (!imageResponse.ok) {
+          throw new Error(`Failed to download image: ${imageResponse.statusText}`);
+        }
+        
+        const imageBlob = await imageResponse.blob();
+        const fileExtension = imageUrl.split('.').pop()?.split('?')[0] || 'png';
+        const fileName = `${crypto.randomUUID()}.${fileExtension}`;
+        const filePath = `blog-posts/${fileName}`;
+        
+        console.log('Uploading image to storage:', filePath);
+        const { data: uploadData, error: uploadError } = await supabase.storage
+          .from('blog-images')
+          .upload(filePath, imageBlob, {
+            contentType: imageResponse.headers.get('content-type') || 'image/png',
+            upsert: false
+          });
+
+        if (uploadError) {
+          console.error('Error uploading image:', uploadError);
+          throw uploadError;
+        }
+
+        // Get public URL
+        const { data: { publicUrl } } = supabase.storage
+          .from('blog-images')
+          .getPublicUrl(filePath);
+        
+        featured_image_url = publicUrl;
+        console.log('Image uploaded successfully:', featured_image_url);
+      } catch (error: any) {
+        console.error('Error processing image:', error);
+        // Continue without image rather than failing the entire post
+      }
+    }
 
     // Validate required fields
     if (!title || !content) {
