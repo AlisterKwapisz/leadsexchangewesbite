@@ -42,7 +42,7 @@ const Header = () => {
     { name: "Our Guarantee", href: "#guarantee" },
     { name: "Testimonials", href: "#testimonials" },
     { name: "Contact", href: "#contact" },
-    { name: "Blog", href: "#blog" },
+    { name: "Blog", href: "/blog" },
   ];
 
   const toolsItems = [
