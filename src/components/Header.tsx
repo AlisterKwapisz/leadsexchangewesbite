@@ -6,16 +6,41 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { Menu, X, ChevronDown } from "lucide-react";
-import { useState } from "react";
+import { useState, useEffect } from "react";
+import { supabase } from "@/integrations/supabase/client";
+import { useNavigate } from "react-router-dom";
 
 const Header = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const [user, setUser] = useState<any>(null);
+  const navigate = useNavigate();
+
+  useEffect(() => {
+    const checkUser = async () => {
+      const { data: { session } } = await supabase.auth.getSession();
+      setUser(session?.user ?? null);
+    };
+    checkUser();
+
+    const { data: { subscription } } = supabase.auth.onAuthStateChange(
+      (_event, session) => {
+        setUser(session?.user ?? null);
+      }
+    );
+
+    return () => subscription.unsubscribe();
+  }, []);
+
+  const handleSignOut = async () => {
+    await supabase.auth.signOut();
+    navigate("/");
+  };
 
   const navItems = [
     { name: "Our Guarantee", href: "#guarantee" },
     { name: "Testimonials", href: "#testimonials" },
     { name: "Contact", href: "#contact" },
-    { name: "AI Blog", href: "https://blog.bfyautomation.com" }, // full URL
+    { name: "Blog", href: "/blog" },
   ];
 
   const toolsItems = [
@@ -63,12 +88,15 @@ const Header = () => {
 
           {/* Desktop CTA */}
           <div className="hidden md:flex items-center space-x-6">
-            <a
-              href="#contact"
-              className="text-sm font-medium text-muted-foreground hover:text-foreground transition-colors"
-            >
-              Contact
-            </a>
+            {user ? (
+              <Button variant="outline" size="sm" onClick={handleSignOut}>
+                Sign Out
+              </Button>
+            ) : (
+              <Button variant="outline" size="sm" asChild>
+                <a href="/auth">Sign In</a>
+              </Button>
+            )}
             <Button variant="cta" size="sm" asChild>
               <a href="https://calendly.com/bfyautomation/new-meeting" target="_blank" rel="noopener noreferrer">
                 Book a call
@@ -114,9 +142,15 @@ const Header = () => {
                 ))}
               </div>
               <div className="flex flex-col space-y-3 px-4 pt-4">
-                <Button variant="outline" size="sm" className="w-full">
-                  Contact
-                </Button>
+                {user ? (
+                  <Button variant="outline" size="sm" className="w-full" onClick={handleSignOut}>
+                    Sign Out
+                  </Button>
+                ) : (
+                  <Button variant="outline" size="sm" className="w-full" asChild>
+                    <a href="/auth">Sign In</a>
+                  </Button>
+                )}
                 <Button variant="cta" size="sm" className="w-full" asChild>
                   <a href="https://calendly.com/bfyautomation/new-meeting" target="_blank" rel="noopener noreferrer">
                     Book a call
