@@ -7,6 +7,7 @@ import { ArrowLeft, Calendar } from "lucide-react";
 import { format } from "date-fns";
 import DOMPurify from "dompurify";
 import { useToast } from "@/hooks/use-toast";
+import { Helmet } from "react-helmet";
 
 interface BlogPost {
   id: string;
@@ -112,6 +113,9 @@ const BlogPost = () => {
 
   return (
     <div className="min-h-screen bg-background">
+      <Helmet>
+        <link rel="stylesheet" href="/style.css" />
+      </Helmet>
       <Header />
       <main className="container mx-auto px-4 pt-32 pb-16">
         <div className="max-w-4xl mx-auto">
@@ -153,7 +157,7 @@ const BlogPost = () => {
           </div>
 
           <article
-            className="prose prose-lg max-w-none dark:prose-invert"
+            className="single-post"
             dangerouslySetInnerHTML={{ __html: sanitizedContent }}
           />
         </div>
