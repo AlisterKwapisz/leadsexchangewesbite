@@ -3,14 +3,13 @@ import { createClient } from "jsr:@supabase/supabase-js@2";
 
 const corsHeaders = {
   'Access-Control-Allow-Origin': '*',
-  'Access-Control-Allow-Headers': 'authorization, x-client-info, apikey, content-type',
+  'Access-Control-Allow-Headers': 'authorization, x-client-info, apikey, content-type, api-key',
 };
 
 interface BlogPostPayload {
   title: string;
   content: string;
   featured_image_url?: string;
-  api_key: string;
 }
 
 Deno.serve(async (req) => {
@@ -33,8 +32,11 @@ Deno.serve(async (req) => {
     const payload: BlogPostPayload = await req.json();
     console.log('Received blog post creation request:', { title: payload.title });
 
+    // Get API key from headers
+    const apiKey = req.headers.get('API-KEY') || req.headers.get('api-key');
+    
     // Verify API key
-    if (payload.api_key !== N8N_API_KEY) {
+    if (!apiKey || apiKey !== N8N_API_KEY) {
       console.error('Invalid API key provided');
       return new Response(
         JSON.stringify({ error: 'Unauthorized' }),
