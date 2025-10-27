@@ -44,22 +44,76 @@ serve(async (req) => {
     
     if (imageUrl) {
       try {
-        console.log('Downloading image from:', imageUrl);
-        const imageResponse = await fetch(imageUrl);
-        if (!imageResponse.ok) {
-          throw new Error(`Failed to download image: ${imageResponse.statusText}`);
+        // Extract Google Drive FILE_ID if present
+        const driveIdMatch = imageUrl.match(/[?&]id=([^&]+)|\/d\/([^/]+)|\/open\?id=([^&]+)/);
+        const driveFileId = driveIdMatch?.[1] || driveIdMatch?.[2] || driveIdMatch?.[3];
+        
+        // Build candidate URLs to try
+        const candidateUrls = driveFileId 
+          ? [
+              `https://lh3.googleusercontent.com/d/${driveFileId}`,
+              `https://drive.google.com/uc?id=${driveFileId}&export=download`,
+              imageUrl
+            ]
+          : [imageUrl];
+        
+        let imageBlob: Blob | null = null;
+        let contentType: string | null = null;
+        let successUrl: string | null = null;
+        
+        // Try each candidate URL
+        for (const url of candidateUrls) {
+          try {
+            console.log('Attempting download from:', url);
+            const imageResponse = await fetch(url);
+            
+            if (!imageResponse.ok) {
+              console.log(`Failed with status ${imageResponse.status}, trying next...`);
+              continue;
+            }
+            
+            const respContentType = imageResponse.headers.get('content-type') || '';
+            
+            // Verify it's actually an image
+            if (!respContentType.startsWith('image/')) {
+              console.log(`Not an image (${respContentType}), trying next...`);
+              continue;
+            }
+            
+            imageBlob = await imageResponse.blob();
+            contentType = respContentType;
+            successUrl = url;
+            console.log('Successfully downloaded image:', { url, contentType });
+            break;
+          } catch (err) {
+            console.log('Error with URL, trying next:', err);
+            continue;
+          }
         }
         
-        const imageBlob = await imageResponse.blob();
-        const fileExtension = imageUrl.split('.').pop()?.split('?')[0] || 'png';
+        if (!imageBlob || !contentType) {
+          throw new Error('Could not download image from any candidate URL');
+        }
+        
+        // Map content-type to file extension
+        const extensionMap: Record<string, string> = {
+          'image/jpeg': 'jpg',
+          'image/jpg': 'jpg',
+          'image/png': 'png',
+          'image/webp': 'webp',
+          'image/gif': 'gif',
+          'image/svg+xml': 'svg',
+        };
+        
+        const fileExtension = extensionMap[contentType.toLowerCase()] || 'jpg';
         const fileName = `${crypto.randomUUID()}.${fileExtension}`;
         const filePath = `blog-posts/${fileName}`;
         
-        console.log('Uploading image to storage:', filePath);
+        console.log('Uploading image to storage:', { filePath, contentType });
         const { data: uploadData, error: uploadError } = await supabase.storage
           .from('blog-images')
           .upload(filePath, imageBlob, {
-            contentType: imageResponse.headers.get('content-type') || 'image/png',
+            contentType: contentType,
             upsert: false
           });
 
