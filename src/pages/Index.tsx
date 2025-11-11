@@ -1,5 +1,6 @@
 import Header from "@/components/Header";
 import Hero from "@/components/Hero";
+import About from "@/components/About";
 import TrustStrip from "@/components/TrustStrip";
 import ToolsSection from "@/components/ToolsSection";
 import Problem from "@/components/Problem";
@@ -19,13 +20,13 @@ const Index = () => {
       <Header />
       <main>
         <Hero />
+        <About />
         <SocialProof />
         <TrustStrip />
-        <ToolsSection />
         <Problem />
         <OfferCards />
-        <Guarantee />
         <Results />
+        <Guarantee />
         <FAQ />
         <Urgency />
         <FinalCTA />

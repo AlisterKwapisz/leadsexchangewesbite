@@ -18,9 +18,9 @@ const Header = () => {
   const { user, signOut } = useAuthContext();
 
   const navItems = [
-    { name: "Tools", href: "#tools", isLink: false },
-    { name: "Our Guarantee", href: "#guarantee", isLink: false },
-    { name: "Testimonials", href: "#testimonials", isLink: false },
+    { name: "About", href: "#about", isLink: false },
+    { name: "Products", href: "#products", isLink: false },
+    { name: "Benefits", href: "#benefits", isLink: false },
     { name: "Contact", href: "#contact", isLink: false },
   ];
 

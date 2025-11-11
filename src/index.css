@@ -8,61 +8,61 @@ All colors MUST be HSL.
 
 @layer base {
   :root {
-    /* Dark theme (default and only theme) */
-    --background: 220 30% 5%;
-    --foreground: 0 0% 95%;
-    --surface: 220 25% 8%;
-    --surface-foreground: 0 0% 95%;
+    /* Dark Blue Apple-inspired theme */
+    --background: 220 40% 8%;
+    --foreground: 0 0% 98%;
+    --surface: 220 35% 12%;
+    --surface-foreground: 0 0% 98%;
 
-    --card: 220 25% 8%;
-    --card-foreground: 0 0% 95%;
+    --card: 220 35% 12%;
+    --card-foreground: 0 0% 98%;
 
-    --popover: 220 25% 8%;
-    --popover-foreground: 0 0% 95%;
+    --popover: 220 35% 12%;
+    --popover-foreground: 0 0% 98%;
 
-    --primary: 220 70% 55%;
-    --primary-foreground: 220 30% 5%;
+    --primary: 215 100% 60%;
+    --primary-foreground: 0 0% 100%;
 
-    --accent: 220 65% 50%;
-    --accent-foreground: 220 30% 5%;
+    --accent: 210 100% 65%;
+    --accent-foreground: 0 0% 100%;
 
-    /* CTA Button - White */
-    --cta: 0 0% 100%;
-    --cta-foreground: 220 60% 15%;
+    /* CTA Button - Bright Blue */
+    --cta: 215 100% 60%;
+    --cta-foreground: 0 0% 100%;
 
-    --secondary: 220 20% 15%;
-    --secondary-foreground: 0 0% 95%;
+    --secondary: 220 30% 16%;
+    --secondary-foreground: 0 0% 98%;
 
-    --muted: 220 20% 15%;
-    --muted-foreground: 220 10% 65%;
+    --muted: 220 25% 20%;
+    --muted-foreground: 220 10% 70%;
 
     --destructive: 0 75% 55%;
-    --destructive-foreground: 0 0% 95%;
+    --destructive-foreground: 0 0% 98%;
 
     --success: 142 70% 45%;
-    --success-foreground: 0 0% 95%;
+    --success-foreground: 0 0% 98%;
 
     --warning: 38 95% 55%;
-    --warning-foreground: 220 30% 5%;
+    --warning-foreground: 220 40% 8%;
 
     --error: 0 75% 55%;
-    --error-foreground: 0 0% 95%;
+    --error-foreground: 0 0% 98%;
 
-    --border: 220 20% 20%;
-    --input: 220 20% 15%;
-    --ring: 200 85% 55%;
-    --focus: 200 85% 55%;
+    --border: 220 25% 22%;
+    --input: 220 30% 16%;
+    --ring: 215 100% 60%;
+    --focus: 215 100% 60%;
 
-    --radius: 0.75rem;
+    --radius: 1rem;
 
-    --sidebar-background: 240 5.9% 10%;
-    --sidebar-foreground: 240 4.8% 95.9%;
-    --sidebar-primary: 224.3 76.3% 48%;
+    --sidebar-background: 220 40% 10%;
+    --sidebar-foreground: 0 0% 98%;
+    --sidebar-primary: 215 100% 60%;
     --sidebar-primary-foreground: 0 0% 100%;
-    --sidebar-accent: 240 3.7% 15.9%;
-    --sidebar-accent-foreground: 240 4.8% 95.9%;
-    --sidebar-border: 240 3.7% 15.9%;
-    --sidebar-ring: 217.2 91.2% 59.8%;
+    --sidebar-accent: 220 30% 16%;
+    --sidebar-accent-foreground: 0 0% 98%;
+    --sidebar-border: 220 25% 22%;
+    --sidebar-ring: 215 100% 60%;
   }
 }
 

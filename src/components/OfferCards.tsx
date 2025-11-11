@@ -1,64 +1,90 @@
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Search, MessageCircle, UserCheck } from "lucide-react";
+import { Mail, Database, Phone, MessageSquare } from "lucide-react";
 
 const OfferCards = () => {
-  const steps = [
+  const products = [
     {
-      number: "01",
-      icon: Search,
-      title: "Discovery & Process Mapping",
-      description: "We analyze your workflows to identify automation opportunities and map your processes. This starts with your Free AI Consultation where we uncover time-saving potential specific to your business."
+      icon: Mail,
+      title: "Automated Follow-Ups",
+      subtitle: "Email, SMS, WhatsApp",
+      description: "Persistent, multi-channel follow-ups that automatically engage leads. Perfect for missed payments, unresponsive prospects, or cold leads. Each workflow nurtures prospects over time to maximize conversions.",
+      features: ["24/7 engagement", "Multi-channel reach", "Conversion focused"]
     },
     {
-      number: "02",
-      icon: MessageCircle,
-      title: "Custom AI Development", 
-      description: "We build AI agents tailored to your specific processes and integrate them seamlessly into your existing workflows. Every solution is custom-built to solve your unique challenges."
+      icon: Database,
+      title: "Database Reactivation",
+      subtitle: "Bulk Outreach Campaigns",
+      description: "Re-engage old or inactive leads with bulk outreach that contacts hundreds or thousands of prospects simultaneously. Generate quick revenue from your existing database.",
+      features: ["Mass outreach", "Quick revenue", "Proven results"]
     },
     {
-      number: "03",
-      icon: UserCheck,
-      title: "Deploy & Optimize",
-      description: "Launch your automation and start seeing results immediately. We continuously monitor, refine, and optimize based on real performance data to maximize your efficiency gains."
+      icon: Phone,
+      title: "AI Voice Receptionist",
+      subtitle: "24/7 Phone Agent",
+      description: "An AI-powered phone agent that answers calls, nurtures leads, and books appointments directly into Google Calendar or GoHighLevel. No human staff required.",
+      features: ["Never miss a call", "Auto-scheduling", "Lead nurturing"]
+    },
+    {
+      icon: MessageSquare,
+      title: "AI Chatbot Assistant",
+      subtitle: "Text-Based Support",
+      description: "A text-based AI assistant that handles customer communication via chat, collects client details, and manages file uploads and emails. Perfect for onboarding and support.",
+      features: ["Instant responses", "Document handling", "Customer onboarding"]
     }
   ];
 
   return (
-    <section id="how-it-works" className="py-20">
-      <div className="container mx-auto px-4 sm:px-6 lg:px-8">
+    <section id="products" className="py-20 bg-secondary/30 relative overflow-hidden">
+      <div className="absolute inset-0 bg-gradient-to-b from-primary/5 via-transparent to-primary/5 pointer-events-none"></div>
+      <div className="container mx-auto px-4 sm:px-6 lg:px-8 relative">
         <div className="text-center mb-16 max-w-4xl mx-auto">
-          <h2 className="text-3xl md:text-4xl font-bold text-foreground mb-4">
-            Our AI-Powered Automation Process
+          <h2 className="text-3xl md:text-5xl font-bold text-foreground mb-4">
+            Our Core Automation Solutions
           </h2>
           <p className="text-xl text-muted-foreground">
-            We build custom AI solutions that save time and scale your operations
+            Four powerful AI agents designed to nurture leads and drive conversions
           </p>
         </div>
 
-        <div className="grid md:grid-cols-3 gap-8">
-          {steps.map((step, index) => {
-            const Icon = step.icon;
+        <div className="grid md:grid-cols-2 gap-8 max-w-6xl mx-auto">
+          {products.map((product, index) => {
+            const Icon = product.icon;
             return (
-              <Card key={index} className="text-center group hover:shadow-lg transition-all duration-300 relative">
+              <Card 
+                key={index} 
+                className="group hover:shadow-2xl hover:scale-[1.02] transition-all duration-300 bg-card/80 backdrop-blur-sm border-border/50"
+              >
                 <CardHeader className="pb-4">
-                  <div className="absolute -top-4 left-1/2 transform -translate-x-1/2">
-                    <div className="w-8 h-8 bg-primary rounded-full flex items-center justify-center text-white text-sm font-bold">
-                      {step.number}
-                    </div>
+                  <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-primary/20 to-accent/20 flex items-center justify-center mb-4 group-hover:from-primary/30 group-hover:to-accent/30 transition-all duration-300 shadow-lg">
+                    <Icon className="w-8 h-8 text-primary" />
                   </div>
-                  <div className="w-12 h-12 bg-accent/10 rounded-lg flex items-center justify-center mx-auto mb-4 mt-4 group-hover:bg-accent/20 transition-colors">
-                    <Icon className="w-6 h-6 text-accent" />
-                  </div>
-                  <CardTitle className="text-xl">{step.title}</CardTitle>
+                  <CardTitle className="text-2xl text-foreground">{product.title}</CardTitle>
+                  <p className="text-sm text-primary font-medium">{product.subtitle}</p>
                 </CardHeader>
                 <CardContent>
-                  <p className="text-muted-foreground leading-relaxed">
-                    {step.description}
+                  <p className="text-muted-foreground leading-relaxed mb-4">
+                    {product.description}
                   </p>
+                  <div className="flex flex-wrap gap-2">
+                    {product.features.map((feature, idx) => (
+                      <span 
+                        key={idx} 
+                        className="text-xs px-3 py-1.5 rounded-full bg-primary/10 text-primary border border-primary/20"
+                      >
+                        {feature}
+                      </span>
+                    ))}
+                  </div>
                 </CardContent>
               </Card>
             );
           })}
+        </div>
+
+        <div className="text-center mt-12">
+          <p className="text-lg text-muted-foreground italic">
+            All automations work 24/7 with minimal oversight once deployed
+          </p>
         </div>
       </div>
     </section>
