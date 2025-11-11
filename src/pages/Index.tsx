@@ -13,8 +13,11 @@ import Urgency from "@/components/Urgency";
 import FinalCTA from "@/components/FinalCTA";
 import Contact from "@/components/Contact";
 import Footer from "@/components/Footer";
+import { useScrollAnimation } from "@/hooks/use-scroll-animation";
 
 const Index = () => {
+  useScrollAnimation();
+
   return (
     <div className="min-h-screen bg-background">
       <Header />
