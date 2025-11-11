@@ -1,0 +1,10 @@
+project_id = "ayvefmavbgfjgeswkiqh"
+
+[functions.trigger-generation]
+verify_jwt = true
+
+[functions.chat-with-employee]
+verify_jwt = true
+
+[functions.create-blog-post]
+verify_jwt = false

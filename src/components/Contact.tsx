@@ -82,13 +82,13 @@ const Contact = () => {
     }
   };
   return (
-    <section id="contact" className="py-20 bg-secondary/30">
-      <div className="container mx-auto px-4 sm:px-6 lg:px-8">
+    <section id="contact" className="py-24 lg:py-32 bg-secondary">
+      <div className="container mx-auto px-6 sm:px-8 lg:px-12 max-w-7xl">
         <div className="text-center mb-16">
-          <h2 className="text-3xl md:text-4xl font-bold text-foreground mb-4">
+          <h2 className="text-4xl md:text-5xl lg:text-6xl font-semibold text-foreground mb-6 tracking-tight">
             Ready to Save 15+ Hours Per Week?
           </h2>
-          <p className="text-xl text-muted-foreground">
+          <p className="text-xl md:text-2xl text-muted-foreground leading-relaxed">
             Book your Free AI Consultation today
           </p>
         </div>
@@ -97,7 +97,7 @@ const Contact = () => {
           {/* Contact Button */}
           <div className="space-y-6 w-full max-w-md">
             <div className="grid gap-4">
-              <Button variant="cta" size="lg" className="w-full text-lg py-6" asChild>
+              <Button variant="cta" size="lg" className="w-full" asChild>
                 <a href="https://calendly.com/bfyautomation/free-consultation" target="_blank" rel="noopener noreferrer">
                   <Calendar className="w-5 h-5 mr-2" />
                   Book a call
@@ -107,81 +107,7 @@ const Contact = () => {
           </div>
 
           {/* Contact Form - COMMENTED OUT FOR NOW */}
-          {/*
-          <Card>
-            <CardHeader>
-              <CardTitle>Send us a message</CardTitle>
-            </CardHeader>
-            <CardContent>
-              <form onSubmit={handleSubmit} className="space-y-4">
-                <div className="grid grid-cols-2 gap-4">
-                  <div>
-                    <Label htmlFor="name">Name</Label>
-                    <Input 
-                      id="name" 
-                      placeholder="Your name"
-                      value={formData.name}
-                      onChange={handleInputChange}
-                      required
-                    />
-                  </div>
-                  <div>
-                    <Label htmlFor="email">Email</Label>
-                    <Input 
-                      id="email" 
-                      type="email" 
-                      placeholder="your@email.com"
-                      value={formData.email}
-                      onChange={handleInputChange}
-                      required
-                    />
-                  </div>
-                </div>
-                
-                <div>
-                  <Label htmlFor="company">Company</Label>
-                  <Input 
-                    id="company" 
-                    placeholder="Your company"
-                    value={formData.company}
-                    onChange={handleInputChange}
-                  />
-                </div>
-                
-                <div>
-                  <Label htmlFor="goal">Goal</Label>
-                  <Input 
-                    id="goal" 
-                    placeholder="What would you like to automate?"
-                    value={formData.goal}
-                    onChange={handleInputChange}
-                  />
-                </div>
-                
-                <div>
-                  <Label htmlFor="message">Message</Label>
-                  <Textarea 
-                    id="message" 
-                    placeholder="Tell us about your project..."
-                    className="min-h-[100px]"
-                    value={formData.message}
-                    onChange={handleInputChange}
-                    required
-                  />
-                </div>
-                
-                <Button 
-                  type="submit" 
-                  variant="cta" 
-                  className="w-full"
-                  disabled={isLoading}
-                >
-                  {isLoading ? "Sending..." : "Send Message"}
-                </Button>
-              </form>
-            </CardContent>
-          </Card>
-          */}
+...
         </div>
       </div>
     </section>

@@ -2,26 +2,26 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { FileSearch, Rocket } from "lucide-react";
 const FinalCTA = () => {
-  return <section className="py-20 bg-gradient-to-br from-primary/5 to-accent/5">
-      <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center mb-16">
-          <h2 className="text-3xl md:text-4xl font-bold text-foreground mb-6">
+  return <section className="py-24 lg:py-32 bg-background">
+      <div className="container mx-auto px-6 sm:px-8 lg:px-12 max-w-7xl">
+        <div className="text-center mb-20">
+          <h2 className="text-4xl md:text-5xl lg:text-6xl font-semibold text-foreground mb-6 tracking-tight">
             Ready to Transform Your Business with AI Automation?
           </h2>
-          <p className="text-xl text-muted-foreground max-w-3xl mx-auto">
+          <p className="text-xl md:text-2xl text-muted-foreground max-w-4xl mx-auto leading-relaxed">
             Stop letting manual tasks slow down your team. Start your risk-free consultation today.
           </p>
         </div>
 
-        <div className="grid md:grid-cols-2 gap-8 max-w-4xl mx-auto mb-8">
+        <div className="grid md:grid-cols-2 gap-8 max-w-5xl mx-auto mb-12">
           {/* Option 1: Free Audit */}
-          <Card className="hover:shadow-lg transition-shadow border-primary/20">
-            <CardContent className="p-8 text-center">
-              <div className="w-16 h-16 rounded-full bg-primary/10 flex items-center justify-center mx-auto mb-6">
-                <FileSearch className="w-8 h-8 text-primary" />
+          <Card className="border-border">
+            <CardContent className="p-10 text-center">
+              <div className="w-20 h-20 rounded-3xl bg-secondary flex items-center justify-center mx-auto mb-8">
+                <FileSearch className="w-10 h-10 text-foreground" />
               </div>
-              <h3 className="text-2xl font-bold text-foreground mb-4">Option 1: Free AI Consultation</h3>
-              <p className="text-muted-foreground mb-6">Discover exactly how much time and money you could save with AI automation</p>
+              <h3 className="text-2xl md:text-3xl font-semibold text-foreground mb-4">Option 1: Free AI Consultation</h3>
+              <p className="text-muted-foreground mb-8 leading-relaxed">Discover exactly how much time and money you could save with AI automation</p>
               <Button variant="outline" size="lg" className="w-full" asChild>
                 <a href="https://calendly.com/bfyautomation/free-consultation" target="_blank" rel="noopener noreferrer">
                   Get Your Free Consultation
@@ -31,15 +31,15 @@ const FinalCTA = () => {
           </Card>
 
           {/* Option 2: Direct Pilot */}
-          <Card className="hover:shadow-lg transition-shadow border-primary/20 bg-gradient-to-br from-primary/5 to-accent/5">
-            <CardContent className="p-8 text-center">
-              <div className="w-16 h-16 rounded-full bg-primary/10 flex items-center justify-center mx-auto mb-6">
-                <Rocket className="w-8 h-8 text-primary" />
+          <Card className="border-border bg-secondary">
+            <CardContent className="p-10 text-center">
+              <div className="w-20 h-20 rounded-3xl bg-background flex items-center justify-center mx-auto mb-8">
+                <Rocket className="w-10 h-10 text-foreground" />
               </div>
-              <h3 className="text-2xl font-bold text-foreground mb-4">
+              <h3 className="text-2xl md:text-3xl font-semibold text-foreground mb-4">
                 Option 2: Direct Implementation
               </h3>
-              <p className="text-muted-foreground mb-6">
+              <p className="text-muted-foreground mb-8 leading-relaxed">
                 Skip straight to results with our 90-day efficiency guarantee
               </p>
               <Button variant="cta" size="lg" className="w-full" asChild>
@@ -53,7 +53,7 @@ const FinalCTA = () => {
 
         {/* Final Trust Signal */}
         <div className="text-center">
-          <p className="text-muted-foreground">
+          <p className="text-muted-foreground text-lg">
             Join 50+ businesses already using AI to scale operations
           </p>
         </div>
