@@ -4,7 +4,6 @@ import { useState } from "react";
 import { Link } from "react-router-dom";
 import { useAuthContext } from "@/contexts/AuthContext";
 import AuthModal from "./AuthModal";
-import { MetallicLogo } from "./MetallicLogo";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -37,7 +36,7 @@ const Header = () => {
           {/* Logo */}
           <div className="flex-shrink-0">
             <Link to="/">
-              <MetallicLogo />
+              <h1 className="text-xl font-bold text-primary">BFYautomation</h1>
             </Link>
           </div>
 

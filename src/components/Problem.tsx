@@ -25,10 +25,10 @@ const Problem = () => {
   ];
 
   return (
-    <section className="py-20 relative overflow-hidden">
-      <div className="absolute inset-0 bg-gradient-to-b from-transparent via-secondary/50 to-transparent pointer-events-none"></div>
+    <section className="py-20 relative overflow-hidden section-separator" style={{ background: 'hsl(220 38% 10%)' }}>
+      <div className="absolute inset-0 bg-gradient-to-b from-transparent via-destructive/5 to-transparent pointer-events-none"></div>
       <div className="container mx-auto px-4 sm:px-6 lg:px-8 relative">
-        <div className="text-center mb-16 max-w-4xl mx-auto">
+        <div className="text-center mb-16 max-w-4xl mx-auto fade-in">
           <h2 className="text-3xl md:text-5xl font-bold text-foreground mb-6">
             Don't Let Manual Processes Hold You Back
           </h2>
@@ -44,17 +44,16 @@ const Problem = () => {
             return (
               <div 
                 key={index} 
-                className="text-center p-8 rounded-2xl bg-card/50 backdrop-blur-sm border border-border/50 hover:shadow-xl hover:shadow-destructive/10 hover:scale-105 transition-all duration-300 group animate-fade-in"
+                className="text-center p-8 rounded-2xl bg-card/50 backdrop-blur-sm border border-border/50 hover:shadow-xl hover:scale-105 transition-all duration-300 fade-in"
                 style={{ animationDelay: `${index * 0.1}s` }}
               >
-                <div className="relative w-14 h-14 rounded-xl bg-gradient-to-br from-destructive/20 to-destructive/10 flex items-center justify-center mx-auto mb-4 shadow-lg icon-glint group-hover:scale-110 transition-transform">
+                <div className="w-14 h-14 rounded-xl bg-gradient-to-br from-destructive/20 to-destructive/10 flex items-center justify-center mx-auto mb-4 shadow-lg icon-glint">
                   <IconComponent className="w-7 h-7 text-destructive" />
-                  <div className="absolute inset-0 bg-destructive/20 rounded-xl blur-lg opacity-0 group-hover:opacity-100 transition-opacity"></div>
                 </div>
                 <div className="font-bold text-lg text-foreground mb-2">
                   {point.stat}
                 </div>
-                <p className="text-muted-foreground text-sm leading-relaxed group-hover:text-foreground transition-colors">
+                <p className="text-muted-foreground text-sm leading-relaxed">
                   {point.description}
                 </p>
               </div>
@@ -62,7 +61,7 @@ const Problem = () => {
           })}
         </div>
 
-        <div className="text-center bg-card/30 backdrop-blur-sm border border-border/50 rounded-2xl p-8 max-w-4xl mx-auto shadow-lg">
+        <div className="text-center bg-card/30 backdrop-blur-sm border border-border/50 rounded-2xl p-8 max-w-4xl mx-auto shadow-lg hover:shadow-primary/10 transition-all duration-500 fade-in" style={{ animationDelay: '0.4s' }}>
           <p className="text-xl text-foreground font-medium mb-2">
             The Solution?
           </p>
