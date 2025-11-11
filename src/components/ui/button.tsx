@@ -9,9 +9,9 @@ const buttonVariants = cva(
   {
     variants: {
       variant: {
-        default: "bg-primary text-primary-foreground hover:bg-primary/90 hover:scale-105 shadow-lg hover:shadow-2xl",
-        accent: "bg-gradient-to-r from-primary to-accent text-white hover:from-primary/90 hover:to-accent/90 hover:scale-105 shadow-lg hover:shadow-2xl",
-        cta: "bg-primary text-primary-foreground hover:bg-primary/90 hover:scale-105 shadow-xl hover:shadow-2xl",
+        default: "bg-primary text-primary-foreground hover:bg-primary/90 shadow-lg hover:shadow-2xl",
+        accent: "bg-gradient-to-r from-primary to-accent text-white hover:from-primary/90 hover:to-accent/90 shadow-lg hover:shadow-2xl",
+        cta: "bg-primary text-primary-foreground hover:bg-primary/90 shadow-xl hover:shadow-2xl",
         destructive:
           "bg-destructive text-destructive-foreground hover:bg-destructive/90 shadow-lg hover:shadow-xl",
         outline:

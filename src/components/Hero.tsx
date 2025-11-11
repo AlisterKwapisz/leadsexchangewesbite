@@ -21,21 +21,21 @@ const Hero = () => {
 
           {/* Value Props */}
           <div className="grid md:grid-cols-3 gap-6 mb-12 max-w-4xl mx-auto">
-            <div className="bg-card/50 backdrop-blur-sm rounded-2xl p-6 shadow-lg border border-border/50 hover:shadow-2xl hover:scale-105 transition-all duration-300 fade-in">
+            <div className="bg-card/50 backdrop-blur-sm rounded-2xl p-6 shadow-lg border border-border/50 hover:shadow-2xl transition-all duration-300 fade-in">
               <div className="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center mx-auto mb-4 icon-glint">
                 <Clock className="w-6 h-6 text-primary" />
               </div>
               <div className="font-semibold text-foreground mb-2">Save Time Daily</div>
               <div className="text-sm text-muted-foreground">Automate repetitive tasks and focus on growth</div>
             </div>
-            <div className="bg-card/50 backdrop-blur-sm rounded-2xl p-6 shadow-lg border border-border/50 hover:shadow-2xl hover:scale-105 transition-all duration-300 fade-in" style={{ animationDelay: '0.1s' }}>
+            <div className="bg-card/50 backdrop-blur-sm rounded-2xl p-6 shadow-lg border border-border/50 hover:shadow-2xl transition-all duration-300 fade-in" style={{ animationDelay: '0.1s' }}>
               <div className="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center mx-auto mb-4 icon-glint">
                 <Zap className="w-6 h-6 text-primary" />
               </div>
               <div className="font-semibold text-foreground mb-2">Increase Conversions</div>
               <div className="text-sm text-muted-foreground">Never miss a lead with 24/7 automation</div>
             </div>
-            <div className="bg-card/50 backdrop-blur-sm rounded-2xl p-6 shadow-lg border border-border/50 hover:shadow-2xl hover:scale-105 transition-all duration-300 fade-in" style={{ animationDelay: '0.2s' }}>
+            <div className="bg-card/50 backdrop-blur-sm rounded-2xl p-6 shadow-lg border border-border/50 hover:shadow-2xl transition-all duration-300 fade-in" style={{ animationDelay: '0.2s' }}>
               <div className="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center mx-auto mb-4 icon-glint">
                 <Bot className="w-6 h-6 text-primary" />
               </div>
