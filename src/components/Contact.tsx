@@ -82,9 +82,9 @@ const Contact = () => {
     }
   };
   return (
-    <section id="contact" className="py-24 lg:py-32 bg-secondary">
+    <section id="contact" className="py-24 lg:py-32 bg-secondary section-separator">
       <div className="container mx-auto px-6 sm:px-8 lg:px-12 max-w-7xl">
-        <div className="text-center mb-16">
+        <div className="text-center mb-16 fade-in">
           <h2 className="text-4xl md:text-5xl lg:text-6xl font-semibold text-foreground mb-6 tracking-tight">
             Ready to Save 15+ Hours Per Week?
           </h2>
@@ -95,7 +95,7 @@ const Contact = () => {
 
         <div className="flex justify-center max-w-2xl mx-auto">
           {/* Contact Button */}
-          <div className="space-y-6 w-full max-w-md">
+          <div className="space-y-6 w-full max-w-md fade-in" style={{ animationDelay: '0.1s' }}>
             <div className="grid gap-4">
               <Button variant="cta" size="lg" className="w-full" asChild>
                 <a href="https://calendly.com/bfyautomation/free-consultation" target="_blank" rel="noopener noreferrer">

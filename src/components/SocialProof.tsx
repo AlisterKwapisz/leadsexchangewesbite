@@ -39,9 +39,9 @@ const SocialProof = () => {
   ];
 
   return (
-    <section id="testimonials" className="py-24 lg:py-32 bg-secondary">
+    <section id="testimonials" className="py-24 lg:py-32 bg-secondary section-separator">
       <div className="container mx-auto px-6 sm:px-8 lg:px-12 max-w-7xl">
-        <div className="text-center mb-20">
+        <div className="text-center mb-20 fade-in">
           <h2 className="text-4xl md:text-5xl lg:text-6xl font-semibold text-foreground mb-6 tracking-tight">
             Results Our Clients Are Getting
           </h2>
@@ -72,8 +72,8 @@ const SocialProof = () => {
                         {testimonial.metrics.map((metric, metricIndex) => {
                           const IconComponent = metric.icon;
                           return (
-                            <div key={metricIndex} className="text-center">
-                              <div className="w-12 h-12 rounded-xl bg-background flex items-center justify-center mx-auto mb-3">
+                            <div key={metricIndex} className="text-center fade-in" style={{ animationDelay: `${metricIndex * 0.1}s` }}>
+                              <div className="w-12 h-12 rounded-xl bg-background flex items-center justify-center mx-auto mb-3 icon-glint">
                                 <IconComponent className="w-6 h-6 text-foreground" />
                               </div>
                               <div className="font-semibold text-base text-foreground mb-1">
