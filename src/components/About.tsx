@@ -16,7 +16,7 @@ const About = () => {
             </p>
           </div>
 
-          <div className="bg-card/50 backdrop-blur-sm rounded-3xl p-8 md:p-12 border border-border/50 shadow-2xl mb-12 hover:shadow-primary/10 transition-all duration-500 fade-in" style={{ animationDelay: '0.1s' }}>
+          <div className="bg-card/50 backdrop-blur-sm rounded-3xl p-8 md:p-12 border border-border/50 shadow-2xl mb-12 transition-all duration-500 fade-in" style={{ animationDelay: '0.1s' }}>
             <p className="text-lg text-muted-foreground leading-relaxed mb-6">
               Our automations work for you <span className="text-primary font-semibold">24/7</span>, 
               with minimal oversight once deployed - so your business can run smoother and grow faster.

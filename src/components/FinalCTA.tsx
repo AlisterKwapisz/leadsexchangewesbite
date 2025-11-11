@@ -17,7 +17,7 @@ const FinalCTA = () => {
 
         <div className="grid md:grid-cols-2 gap-8 max-w-5xl mx-auto mb-12">
           {/* Option 1: Free Audit */}
-          <Card className="border-border fade-in hover:shadow-2xl transition-all duration-300" style={{ animationDelay: '0.1s' }}>
+          <Card className="border-border fade-in transition-all duration-300" style={{ animationDelay: '0.1s' }}>
             <CardContent className="p-10 text-center">
               <div className="w-20 h-20 rounded-3xl bg-gradient-to-br from-primary/20 to-accent/20 flex items-center justify-center mx-auto mb-8 icon-glint shadow-xl">
                 <FileSearch className="w-10 h-10 text-primary" />
@@ -33,7 +33,7 @@ const FinalCTA = () => {
           </Card>
 
           {/* Option 2: Direct Pilot */}
-          <Card className="border-border bg-secondary/50 backdrop-blur-sm fade-in hover:shadow-2xl transition-all duration-300" style={{ animationDelay: '0.2s' }}>
+          <Card className="border-border bg-secondary/50 backdrop-blur-sm fade-in transition-all duration-300" style={{ animationDelay: '0.2s' }}>
             <CardContent className="p-10 text-center">
               <div className="w-20 h-20 rounded-3xl bg-gradient-to-br from-primary/20 to-accent/20 flex items-center justify-center mx-auto mb-8 icon-glint shadow-xl">
                 <Rocket className="w-10 h-10 text-primary" />

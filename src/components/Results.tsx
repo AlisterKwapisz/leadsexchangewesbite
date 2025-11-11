@@ -43,7 +43,7 @@ const Results = () => {
             return (
               <div 
                 key={index} 
-                className="text-center p-8 rounded-2xl bg-card/50 backdrop-blur-sm border border-border/50 hover:shadow-2xl transition-all duration-300 group fade-in"
+                className="text-center p-8 rounded-2xl bg-card/50 backdrop-blur-sm border border-border/50 transition-all duration-300 group fade-in"
                 style={{ animationDelay: `${index * 0.1}s` }}
               >
                 <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-primary/20 to-accent/20 flex items-center justify-center mx-auto mb-6 group-hover:from-primary/30 group-hover:to-accent/30 transition-all duration-300 shadow-lg icon-glint">
@@ -60,7 +60,7 @@ const Results = () => {
           })}
         </div>
 
-        <div className="text-center mt-16 max-w-3xl mx-auto bg-card/30 backdrop-blur-sm border border-border/50 rounded-2xl p-8 shadow-lg hover:shadow-primary/10 transition-all duration-500 fade-in" style={{ animationDelay: '0.4s' }}>
+        <div className="text-center mt-16 max-w-3xl mx-auto bg-card/30 backdrop-blur-sm border border-border/50 rounded-2xl p-8 shadow-lg transition-all duration-500 fade-in" style={{ animationDelay: '0.4s' }}>
           <p className="text-2xl text-foreground font-semibold mb-3">
             All automations work 24/7 once deployed
           </p>

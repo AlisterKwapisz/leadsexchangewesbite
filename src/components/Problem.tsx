@@ -44,7 +44,7 @@ const Problem = () => {
             return (
               <div 
                 key={index} 
-                className="text-center p-8 rounded-2xl bg-card/50 backdrop-blur-sm border border-border/50 hover:shadow-xl transition-all duration-300 fade-in"
+                className="text-center p-8 rounded-2xl bg-card/50 backdrop-blur-sm border border-border/50 transition-all duration-300 fade-in"
                 style={{ animationDelay: `${index * 0.1}s` }}
               >
                 <div className="w-14 h-14 rounded-xl bg-gradient-to-br from-destructive/20 to-destructive/10 flex items-center justify-center mx-auto mb-4 shadow-lg icon-glint">
@@ -61,7 +61,7 @@ const Problem = () => {
           })}
         </div>
 
-        <div className="text-center bg-card/30 backdrop-blur-sm border border-border/50 rounded-2xl p-8 max-w-4xl mx-auto shadow-lg hover:shadow-primary/10 transition-all duration-500 fade-in" style={{ animationDelay: '0.4s' }}>
+        <div className="text-center bg-card/30 backdrop-blur-sm border border-border/50 rounded-2xl p-8 max-w-4xl mx-auto shadow-lg transition-all duration-500 fade-in" style={{ animationDelay: '0.4s' }}>
           <p className="text-xl text-foreground font-medium mb-2">
             The Solution?
           </p>

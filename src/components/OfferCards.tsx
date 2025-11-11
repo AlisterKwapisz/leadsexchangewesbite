@@ -52,7 +52,7 @@ const OfferCards = () => {
             return (
               <Card 
                 key={index} 
-                className="group hover:shadow-2xl transition-all duration-300 bg-card/80 backdrop-blur-sm border-border/50 fade-in"
+                className="group transition-all duration-300 bg-card/80 backdrop-blur-sm border-border/50 fade-in"
                 style={{ animationDelay: `${index * 0.1}s` }}
               >
                 <CardHeader className="pb-4">

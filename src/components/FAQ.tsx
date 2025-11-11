@@ -59,7 +59,7 @@ const FAQ = () => {
               <AccordionItem 
                 key={index} 
                 value={`item-${index}`} 
-                className="border border-border rounded-xl px-6 bg-card fade-in hover:shadow-lg transition-all duration-300"
+                className="border border-border rounded-xl px-6 bg-card fade-in transition-all duration-300"
                 style={{ animationDelay: `${index * 0.05}s` }}
               >
                 <AccordionTrigger className="text-left font-medium text-base py-6 hover:no-underline">

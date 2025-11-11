@@ -23,7 +23,7 @@ const Guarantee = () => {
           </h2>
         </div>
 
-        <Card className="max-w-5xl mx-auto bg-card/80 backdrop-blur-sm border-border/50 shadow-2xl hover:shadow-primary/10 transition-all duration-500">
+        <Card className="max-w-5xl mx-auto bg-card/80 backdrop-blur-sm border-border/50 shadow-2xl transition-all duration-500">
           <CardContent className="p-10 lg:p-16">
             <div className="text-center mb-12">
               <h3 className="text-2xl md:text-3xl lg:text-4xl font-semibold text-foreground mb-6 leading-tight">

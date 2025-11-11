@@ -13,7 +13,7 @@ const Urgency = () => {
   return (
     <section className="py-24 lg:py-32 bg-secondary section-separator">
       <div className="container mx-auto px-6 sm:px-8 lg:px-12 max-w-7xl">
-        <Card className="max-w-5xl mx-auto fade-in hover:shadow-2xl transition-all duration-500">
+        <Card className="max-w-5xl mx-auto fade-in transition-all duration-500">
           <CardContent className="p-10 lg:p-16">
             <div className="text-center mb-12 fade-in">
               <div className="w-20 h-20 rounded-3xl bg-gradient-to-br from-primary/20 to-accent/20 flex items-center justify-center mx-auto mb-8 icon-glint shadow-xl">
