@@ -1,0 +1,77 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Definition of the design system. All colors, gradients, fonts, etc should be defined here. 
+All colors MUST be HSL.
+*/
+
+@layer base {
+  :root {
+    /* Dark theme (default and only theme) */
+    --background: 220 30% 5%;
+    --foreground: 0 0% 95%;
+    --surface: 220 25% 8%;
+    --surface-foreground: 0 0% 95%;
+
+    --card: 220 25% 8%;
+    --card-foreground: 0 0% 95%;
+
+    --popover: 220 25% 8%;
+    --popover-foreground: 0 0% 95%;
+
+    --primary: 220 70% 55%;
+    --primary-foreground: 220 30% 5%;
+
+    --accent: 220 65% 50%;
+    --accent-foreground: 220 30% 5%;
+
+    /* CTA Button - White */
+    --cta: 0 0% 100%;
+    --cta-foreground: 220 60% 15%;
+
+    --secondary: 220 20% 15%;
+    --secondary-foreground: 0 0% 95%;
+
+    --muted: 220 20% 15%;
+    --muted-foreground: 220 10% 65%;
+
+    --destructive: 0 75% 55%;
+    --destructive-foreground: 0 0% 95%;
+
+    --success: 142 70% 45%;
+    --success-foreground: 0 0% 95%;
+
+    --warning: 38 95% 55%;
+    --warning-foreground: 220 30% 5%;
+
+    --error: 0 75% 55%;
+    --error-foreground: 0 0% 95%;
+
+    --border: 220 20% 20%;
+    --input: 220 20% 15%;
+    --ring: 200 85% 55%;
+    --focus: 200 85% 55%;
+
+    --radius: 0.75rem;
+
+    --sidebar-background: 240 5.9% 10%;
+    --sidebar-foreground: 240 4.8% 95.9%;
+    --sidebar-primary: 224.3 76.3% 48%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 240 3.7% 15.9%;
+    --sidebar-accent-foreground: 240 4.8% 95.9%;
+    --sidebar-border: 240 3.7% 15.9%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+  }
+}
