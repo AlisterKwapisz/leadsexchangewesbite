@@ -77,36 +77,22 @@ All colors MUST be HSL.
 }
 
 @layer utilities {
-  /* Icon 3D Glint Effect */
+  /* Icon 3D Glint Effect - Static corner highlight */
   .icon-glint {
     position: relative;
-    overflow: hidden;
-  }
-  
-  .icon-glint::before {
-    content: '';
-    position: absolute;
-    top: -50%;
-    left: -50%;
-    width: 200%;
-    height: 200%;
-    background: linear-gradient(
-      45deg,
-      transparent 30%,
-      rgba(255, 255, 255, 0.3) 50%,
-      transparent 70%
-    );
-    transform: rotate(45deg);
-    animation: glint 3s ease-in-out infinite;
-  }
-  
-  @keyframes glint {
-    0%, 100% {
-      transform: translateX(-100%) translateY(-100%) rotate(45deg);
-    }
-    50% {
-      transform: translateX(100%) translateY(100%) rotate(45deg);
-    }
+    border: 1px solid transparent;
+    background-image: 
+      linear-gradient(hsl(var(--card)), hsl(var(--card))),
+      linear-gradient(
+        135deg,
+        rgba(255, 255, 255, 0.4) 0%,
+        rgba(255, 255, 255, 0.1) 25%,
+        transparent 50%,
+        rgba(255, 255, 255, 0.05) 75%,
+        rgba(255, 255, 255, 0.2) 100%
+      );
+    background-origin: border-box;
+    background-clip: padding-box, border-box;
   }
   
   /* Smooth fade-in animation */
