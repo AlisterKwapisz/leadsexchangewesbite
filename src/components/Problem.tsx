@@ -44,15 +44,17 @@ const Problem = () => {
             return (
               <div 
                 key={index} 
-                className="text-center p-8 rounded-2xl bg-card/50 backdrop-blur-sm border border-border/50 hover:shadow-xl hover:scale-105 transition-all duration-300"
+                className="text-center p-8 rounded-2xl bg-card/50 backdrop-blur-sm border border-border/50 hover:shadow-xl hover:shadow-destructive/10 hover:scale-105 transition-all duration-300 group animate-fade-in"
+                style={{ animationDelay: `${index * 0.1}s` }}
               >
-                <div className="w-14 h-14 rounded-xl bg-gradient-to-br from-destructive/20 to-destructive/10 flex items-center justify-center mx-auto mb-4 shadow-lg">
+                <div className="relative w-14 h-14 rounded-xl bg-gradient-to-br from-destructive/20 to-destructive/10 flex items-center justify-center mx-auto mb-4 shadow-lg icon-glint group-hover:scale-110 transition-transform">
                   <IconComponent className="w-7 h-7 text-destructive" />
+                  <div className="absolute inset-0 bg-destructive/20 rounded-xl blur-lg opacity-0 group-hover:opacity-100 transition-opacity"></div>
                 </div>
                 <div className="font-bold text-lg text-foreground mb-2">
                   {point.stat}
                 </div>
-                <p className="text-muted-foreground text-sm leading-relaxed">
+                <p className="text-muted-foreground text-sm leading-relaxed group-hover:text-foreground transition-colors">
                   {point.description}
                 </p>
               </div>

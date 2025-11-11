@@ -75,3 +75,72 @@ All colors MUST be HSL.
     @apply bg-background text-foreground;
   }
 }
+
+@layer utilities {
+  /* 3D Icon Glint Effect */
+  .icon-glint {
+    position: relative;
+    transition: all 0.3s ease;
+  }
+  
+  .icon-glint::before {
+    content: '';
+    position: absolute;
+    top: -2px;
+    left: -2px;
+    right: -2px;
+    bottom: -2px;
+    background: linear-gradient(45deg, transparent 30%, rgba(255, 255, 255, 0.3) 50%, transparent 70%);
+    border-radius: inherit;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    animation: glint 3s ease-in-out infinite;
+  }
+  
+  .icon-glint:hover::before {
+    opacity: 1;
+  }
+  
+  @keyframes glint {
+    0%, 100% { opacity: 0; transform: translateX(-100%); }
+    50% { opacity: 0.6; transform: translateX(100%); }
+  }
+  
+  /* Smooth fade-in animations */
+  .animate-fade-in {
+    animation: fadeIn 0.6s ease-out forwards;
+  }
+  
+  .animate-fade-in-up {
+    animation: fadeInUp 0.8s ease-out forwards;
+  }
+  
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+  
+  @keyframes fadeInUp {
+    from {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+  
+  /* Background variations */
+  .bg-variation-1 {
+    background: hsl(220 40% 8%);
+  }
+  
+  .bg-variation-2 {
+    background: hsl(220 42% 6%);
+  }
+  
+  .bg-variation-3 {
+    background: hsl(220 45% 5%);
+  }
+}

@@ -13,6 +13,7 @@ import Urgency from "@/components/Urgency";
 import FinalCTA from "@/components/FinalCTA";
 import Contact from "@/components/Contact";
 import Footer from "@/components/Footer";
+import { SectionDivider } from "@/components/ui/section-divider";
 
 const Index = () => {
   return (
@@ -20,16 +21,27 @@ const Index = () => {
       <Header />
       <main>
         <Hero />
+        <SectionDivider />
         <About />
+        <SectionDivider />
         <SocialProof />
+        <SectionDivider />
         <TrustStrip />
+        <SectionDivider />
         <Problem />
+        <SectionDivider />
         <OfferCards />
+        <SectionDivider />
         <Results />
+        <SectionDivider />
         <Guarantee />
+        <SectionDivider />
         <FAQ />
+        <SectionDivider />
         <Urgency />
+        <SectionDivider />
         <FinalCTA />
+        <SectionDivider />
         <Contact />
       </main>
       <Footer />
