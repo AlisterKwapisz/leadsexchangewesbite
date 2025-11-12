@@ -11,7 +11,7 @@ const About = () => {
               Who We Are
             </h2>
             <p className="text-xl md:text-2xl text-muted-foreground max-w-4xl mx-auto leading-relaxed">
-              BFYautomation builds AI-powered automation systems that help businesses save time, 
+              Wiwy Consulting builds AI-powered automation systems that help businesses save time, 
               increase conversions, and scale operations effortlessly.
             </p>
           </div>

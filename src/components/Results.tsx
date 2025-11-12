@@ -30,7 +30,7 @@ const Results = () => {
       <div className="container mx-auto px-4 sm:px-6 lg:px-8 relative">
         <div className="text-center mb-16 max-w-4xl mx-auto fade-in">
           <h2 className="text-3xl md:text-5xl font-bold text-foreground mb-4">
-            What You Get With BFYautomation
+            What You Get With Wiwy Consulting
           </h2>
           <p className="text-xl text-muted-foreground">
             Real results that transform how your business operates
