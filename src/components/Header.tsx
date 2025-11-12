@@ -11,7 +11,6 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
-import { PillNav } from "@/components/ui/pill-nav";
 
 const Header = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
@@ -37,14 +36,31 @@ const Header = () => {
           {/* Logo */}
           <div className="flex-shrink-0">
             <Link to="/">
-              <h1 className="text-xl font-bold text-primary">Wiwy Consulting</h1>
+              <h1 className="text-xl font-bold text-primary">BFYautomation</h1>
             </Link>
           </div>
 
           {/* Desktop Navigation */}
-          <div className="hidden md:flex items-center space-x-8">
-            <PillNav items={navItems} />
-            
+          <nav className="hidden md:flex items-center space-x-8">
+            {navItems.map((item) => (
+              item.isLink ? (
+                <Link
+                  key={item.name}
+                  to={item.href}
+                  className="text-muted-foreground hover:text-primary transition-colors text-sm font-medium"
+                >
+                  {item.name}
+                </Link>
+              ) : (
+                <a
+                  key={item.name}
+                  href={item.href}
+                  className="text-muted-foreground hover:text-primary transition-colors text-sm font-medium"
+                >
+                  {item.name}
+                </a>
+              )
+            ))}
             {/* Tools Dropdown */}
             <div className="relative group">
               <button className="text-muted-foreground hover:text-primary transition-colors text-sm font-medium flex items-center">
@@ -67,7 +83,7 @@ const Header = () => {
                 </div>
               </div>
             </div>
-          </div>
+          </nav>
 
           {/* Desktop CTA */}
           <div className="hidden md:flex items-center space-x-4">

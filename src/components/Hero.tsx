@@ -15,7 +15,7 @@ const Hero = () => {
 
           {/* Subheadline */}
           <p className="text-xl md:text-2xl text-muted-foreground mb-12 max-w-3xl mx-auto leading-relaxed">
-            Wiwy Consulting builds intelligent automation systems that save time, increase conversions, 
+            BFYautomation builds intelligent automation systems that save time, increase conversions, 
             and scale your operations effortlessly - with minimal oversight.
           </p>
 

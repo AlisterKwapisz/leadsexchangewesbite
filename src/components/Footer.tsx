@@ -13,7 +13,7 @@ const Footer = () => {
         <div className="grid md:grid-cols-2 gap-12 mb-12">
           {/* Brand */}
           <div>
-            <h3 className="text-xl font-semibold text-foreground mb-4">Wiwy Consulting</h3>
+            <h3 className="text-xl font-semibold text-foreground mb-4">BFYautomation</h3>
             <p className="text-muted-foreground text-sm leading-relaxed max-w-md">
               Transforming businesses through custom AI automation solutions. Save time, scale operations, and focus on what matters most.
             </p>
@@ -40,7 +40,7 @@ const Footer = () => {
         {/* Bottom */}
         <div className="border-t border-border pt-8 text-center">
           <p className="text-muted-foreground text-sm">
-            © {new Date().getFullYear()} Wiwy Consulting. All rights reserved.
+            © {new Date().getFullYear()} BFYautomation. All rights reserved.
           </p>
         </div>
       </div>
