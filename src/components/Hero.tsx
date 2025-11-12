@@ -9,7 +9,7 @@ const Hero = () => {
         <div className="text-center max-w-5xl mx-auto">
           {/* Headline */}
           <h1 className="text-4xl md:text-6xl lg:text-7xl font-bold text-foreground mb-6 leading-tight">
-            Save <span className="text-primary">15+ hours</span>/week with AI Automation
+            Save <span className="text-primary">15+ hours</span>/week with <br /> AI Automation
           </h1>
 
           {/* Subheadline */}
