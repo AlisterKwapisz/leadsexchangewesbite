@@ -9,14 +9,13 @@ const Hero = () => {
         <div className="text-center max-w-5xl mx-auto">
           {/* Headline */}
           <h1 className="text-4xl md:text-6xl lg:text-7xl font-bold text-foreground mb-6 leading-tight">
-            AI-Powered Automation That Works{" "}
-            <span className="text-primary">24/7</span> for Your Business
+            Save <span className="text-primary">15+ hours</span> per week with AI Automation
           </h1>
 
           {/* Subheadline */}
           <p className="text-xl md:text-2xl text-muted-foreground mb-12 max-w-3xl mx-auto leading-relaxed">
-            BFYautomation builds intelligent automation systems that save time, increase conversions, 
-            and scale your operations effortlessly - with minimal oversight.
+            BFYautomation builds intelligent automation systems that save time, increase conversions, and scale your
+            operations effortlessly - with minimal oversight.
           </p>
 
           {/* Value Props */}
@@ -28,14 +27,20 @@ const Hero = () => {
               <div className="font-semibold text-foreground mb-2">Save Time Daily</div>
               <div className="text-sm text-muted-foreground">Automate repetitive tasks and focus on growth</div>
             </div>
-            <div className="bg-card/50 backdrop-blur-sm rounded-2xl p-6 shadow-lg border border-border/50 transition-all duration-300 fade-in" style={{ animationDelay: '0.1s' }}>
+            <div
+              className="bg-card/50 backdrop-blur-sm rounded-2xl p-6 shadow-lg border border-border/50 transition-all duration-300 fade-in"
+              style={{ animationDelay: "0.1s" }}
+            >
               <div className="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center mx-auto mb-4 icon-glint">
                 <Zap className="w-6 h-6 text-primary" />
               </div>
               <div className="font-semibold text-foreground mb-2">Increase Conversions</div>
               <div className="text-sm text-muted-foreground">Never miss a lead with 24/7 automation</div>
             </div>
-            <div className="bg-card/50 backdrop-blur-sm rounded-2xl p-6 shadow-lg border border-border/50 transition-all duration-300 fade-in" style={{ animationDelay: '0.2s' }}>
+            <div
+              className="bg-card/50 backdrop-blur-sm rounded-2xl p-6 shadow-lg border border-border/50 transition-all duration-300 fade-in"
+              style={{ animationDelay: "0.2s" }}
+            >
               <div className="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center mx-auto mb-4 icon-glint">
                 <Bot className="w-6 h-6 text-primary" />
               </div>
@@ -46,25 +51,18 @@ const Hero = () => {
 
           {/* CTAs */}
           <div className="flex flex-col sm:flex-row gap-4 justify-center mb-8">
-            <Button 
-              variant="cta" 
-              size="lg" 
-              className="text-lg px-8 py-6 shadow-xl transition-all duration-300" 
-              asChild
-            >
+            <Button variant="cta" size="lg" className="text-lg px-8 py-6 shadow-xl transition-all duration-300" asChild>
               <a href="https://calendly.com/bfyautomation/free-consultation" target="_blank" rel="noopener noreferrer">
                 Get Your Free Consultation
               </a>
             </Button>
-            <Button 
-              variant="outline" 
-              size="lg" 
-              className="text-lg px-8 py-6 border-primary/30 hover:bg-primary/10 transition-all duration-300" 
+            <Button
+              variant="outline"
+              size="lg"
+              className="text-lg px-8 py-6 border-primary/30 hover:bg-primary/10 transition-all duration-300"
               asChild
             >
-              <a href="#products">
-                Explore Our Solutions
-              </a>
+              <a href="#products">Explore Our Solutions</a>
             </Button>
           </div>
 
