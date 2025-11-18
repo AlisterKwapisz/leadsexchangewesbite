@@ -7,21 +7,6 @@ import tempoAutomation from "@/assets/tempo-automation.png";
 const SocialProof = () => {
   const testimonials = [
     {
-      image: wiwyAutomation,
-      alt: "WiWy Ltd HTML Article Generator Automation",
-      company: "WiWy Ltd",
-      name: "Amir Zarandouz",
-      title: "Managing Director",
-      description: "Full HTML article generator - automated content creation and publishing workflow",
-      quote: "The automated article generation system completely transformed our content production. What used to take our team hours now happens in minutes, with consistent quality and formatting every time.",
-      metrics: [
-        { icon: TrendingUp, value: "85% Faster", description: "content creation and publishing" },
-        { icon: Clock, value: "15 Hours Saved", description: "per week on content production" },
-        { icon: DollarSign, value: "200x Output", description: "more articles published monthly" },
-        { icon: BarChart, value: "100% Consistency", description: "in formatting and quality" }
-      ]
-    },
-    {
       image: tempoAutomation,
       alt: "Tempo Digital Client Onboarding Automation",
       company: "Tempo Digital",
@@ -34,6 +19,21 @@ const SocialProof = () => {
         { icon: TrendingUp, value: "99% Time Saved", description: "on administrative work" },
         { icon: DollarSign, value: "Immediate ROI", description: "from day one" },
         { icon: BarChart, value: "Zero Errors", description: "automated accuracy" }
+      ]
+    },
+    {
+      image: wiwyAutomation,
+      alt: "WiWy Ltd HTML Article Generator Automation",
+      company: "WiWy Ltd",
+      name: "Amir Zarandouz",
+      title: "Managing Director",
+      description: "Full HTML article generator - automated content creation and publishing workflow",
+      quote: "The automated article generation system completely transformed our content production. What used to take our team hours now happens in minutes, with consistent quality and formatting every time.",
+      metrics: [
+        { icon: TrendingUp, value: "85% Faster", description: "content creation and publishing" },
+        { icon: Clock, value: "15 Hours Saved", description: "per week on content production" },
+        { icon: DollarSign, value: "200x Output", description: "more articles published monthly" },
+        { icon: BarChart, value: "100% Consistency", description: "in formatting and quality" }
       ]
     }
   ];
