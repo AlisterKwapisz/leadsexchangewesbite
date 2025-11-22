@@ -37,7 +37,7 @@ const Header = () => {
           {/* Logo */}
           <div className="flex-shrink-0">
             <Link to="/">
-              <img src={bfyLogo} alt="BFY - Built For You" className="h-10 w-auto" />
+              <img src={bfyLogo} alt="BFY - Built For You" className="h-20 w-auto" />
             </Link>
           </div>
 
