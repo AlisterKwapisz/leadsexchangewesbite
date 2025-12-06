@@ -9,18 +9,20 @@ const Hero = () => {
         <div className="text-center max-w-5xl mx-auto">
           {/* Headline */}
           <h1 className="text-4xl md:text-6xl lg:text-7xl font-bold text-foreground mb-6 leading-tight">
-            Save <span className="text-primary">15+ hours</span>/week with <br /> AI Automation
+            Get 5–10 Qualified Client Conversations Every Week Using AI
           </h1>
 
-          {/* Subheadline */}
-          <p className="text-xl md:text-2xl text-muted-foreground mb-12 max-w-3xl mx-auto leading-relaxed">
-            BFYautomation builds intelligent automation systems that save time, increase conversions, and scale your
-            operations effortlessly - with minimal oversight.
+          {/* Niches */}
+          <p className="text-lg md:text-xl text-muted-foreground mb-12 max-w-3xl mx-auto leading-relaxed">
+            For: <span className="text-primary font-semibold">Mortgage brokers</span>,{" "}
+            <span className="text-primary font-semibold">Real estate agents</span>,{" "}
+            <span className="text-primary font-semibold">Financial advisors</span>,{" "}
+            or any business looking to gain more clients.
           </p>
 
           {/* Value Props */}
           <div className="grid md:grid-cols-3 gap-6 mb-12 max-w-4xl mx-auto">
-            <div className="bg-card/50 backdrop-blur-sm rounded-2xl p-6 shadow-lg border border-border/50 transition-all duration-300 fade-in">
+            <div className="bg-card/50 backdrop-blur-sm rounded-2xl p-6 shadow-lg border border-border/50 transition-all duration-300">
               <div className="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center mx-auto mb-4 icon-glint">
                 <Clock className="w-6 h-6 text-primary" />
               </div>
@@ -28,8 +30,7 @@ const Hero = () => {
               <div className="text-sm text-muted-foreground">Automate repetitive tasks and focus on growth</div>
             </div>
             <div
-              className="bg-card/50 backdrop-blur-sm rounded-2xl p-6 shadow-lg border border-border/50 transition-all duration-300 fade-in"
-              style={{ animationDelay: "0.1s" }}
+              className="bg-card/50 backdrop-blur-sm rounded-2xl p-6 shadow-lg border border-border/50 transition-all duration-300"
             >
               <div className="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center mx-auto mb-4 icon-glint">
                 <Zap className="w-6 h-6 text-primary" />
@@ -38,8 +39,7 @@ const Hero = () => {
               <div className="text-sm text-muted-foreground">Never miss a lead with 24/7 automation</div>
             </div>
             <div
-              className="bg-card/50 backdrop-blur-sm rounded-2xl p-6 shadow-lg border border-border/50 transition-all duration-300 fade-in"
-              style={{ animationDelay: "0.2s" }}
+              className="bg-card/50 backdrop-blur-sm rounded-2xl p-6 shadow-lg border border-border/50 transition-all duration-300"
             >
               <div className="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center mx-auto mb-4 icon-glint">
                 <Bot className="w-6 h-6 text-primary" />

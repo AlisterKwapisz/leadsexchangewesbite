@@ -11,21 +11,21 @@ const Contact = () => {
   const { toast } = useToast();
   const [isLoading, setIsLoading] = useState(false);
   const [formData, setFormData] = useState({
-    name: "",
-    email: "",
-    company: "",
-    goal: "",
-    message: "",
+    name: '',
+    email: '',
+    company: '',
+    goal: '',
+    message: ''
   });
 
   const handleInputChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
     const { id, value } = e.target;
-    setFormData((prev) => ({ ...prev, [id]: value }));
+    setFormData(prev => ({ ...prev, [id]: value }));
   };
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-
+    
     // Basic validation
     if (!formData.name || !formData.email || !formData.message) {
       toast({
@@ -42,7 +42,7 @@ const Contact = () => {
       // This will be sent to alisterkwapisz58@gmail.com via Zapier
       // The user needs to set up a Zap with webhook trigger that forwards to email
       const webhookUrl = "https://hooks.zapier.com/hooks/catch/YOUR_WEBHOOK_ID/"; // User needs to replace this
-
+      
       const response = await fetch(webhookUrl, {
         method: "POST",
         headers: {
@@ -52,7 +52,7 @@ const Contact = () => {
         body: JSON.stringify({
           ...formData,
           timestamp: new Date().toISOString(),
-          to_email: "alisterkwapisz58@gmail.com",
+          to_email: "alisterkwapisz58@gmail.com"
         }),
       });
 
@@ -63,12 +63,13 @@ const Contact = () => {
 
       // Reset form
       setFormData({
-        name: "",
-        email: "",
-        company: "",
-        goal: "",
-        message: "",
+        name: '',
+        email: '',
+        company: '',
+        goal: '',
+        message: ''
       });
+
     } catch (error) {
       console.error("Error sending message:", error);
       toast({
@@ -83,25 +84,21 @@ const Contact = () => {
   return (
     <section id="contact" className="py-24 lg:py-32 bg-secondary section-separator">
       <div className="container mx-auto px-6 sm:px-8 lg:px-12 max-w-7xl">
-        <div className="text-center mb-16 fade-in">
+        <div className="text-center mb-16">
           <h2 className="text-4xl md:text-5xl lg:text-6xl font-semibold text-foreground mb-6 tracking-tight">
-            Ready to Save 15+ Hours Per Week?
+            Get Started Today
           </h2>
           <p className="text-xl md:text-2xl text-muted-foreground leading-relaxed">
-            Book your Free AI Consultation today
+            Book your Free Consultation today
           </p>
         </div>
 
         <div className="flex justify-center max-w-2xl mx-auto">
           {/* Contact Button */}
-          <div className="space-y-6 w-full max-w-md fade-in" style={{ animationDelay: "0.1s" }}>
+          <div className="space-y-6 w-full max-w-md">
             <div className="grid gap-4">
               <Button variant="cta" size="lg" className="w-full" asChild>
-                <a
-                  href="https://calendly.com/bfyautomation/free-consultation"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
+                <a href="https://calendly.com/bfyautomation/free-consultation" target="_blank" rel="noopener noreferrer">
                   <Calendar className="w-5 h-5 mr-2" />
                   Book a call
                 </a>
@@ -110,6 +107,7 @@ const Contact = () => {
           </div>
 
           {/* Contact Form - COMMENTED OUT FOR NOW */}
+...
         </div>
       </div>
     </section>

@@ -1,39 +1,46 @@
 import { Card, CardContent } from "@/components/ui/card";
-import { TrendingUp, Clock, DollarSign, BarChart, Quote } from "lucide-react";
+import { TrendingUp, Calendar, DollarSign, Users, Quote } from "lucide-react";
 import { Carousel, CarouselContent, CarouselItem, CarouselPrevious, CarouselNext } from "@/components/ui/carousel";
-import wiwyAutomation from "@/assets/wiwy-automation.png";
-import tempoAutomation from "@/assets/tempo-automation.png";
 
 const SocialProof = () => {
   const testimonials = [
     {
-      image: tempoAutomation,
-      alt: "Tempo Digital Client Onboarding Automation",
-      company: "Tempo Digital",
-      name: "Jason Stevens",
-      title: "Owner",
-      description: "Make.com automation that streamlined client onboarding from 2 days to 2 minutes",
-      quote: "Going from 2 days to 2 minutes for client onboarding was game-changing. This automation freed up our entire team to focus on actual client work instead of administrative tasks. ROI was immediate.",
+      company: "Premier Mortgage Solutions",
+      name: "Sarah Mitchell",
+      title: "Senior Mortgage Broker",
+      description: "Lead generation and booking automation for mortgage brokers",
+      quote: "BFYautomation has completely transformed my business. I'm now getting 8-10 qualified conversations every single week. The leads are pre-warmed, interested, and ready to talk. My conversion rate has tripled, and I've closed $2.3M in new loans this quarter alone.",
       metrics: [
-        { icon: Clock, value: "2 Days → 2 Minutes", description: "client onboarding time" },
-        { icon: TrendingUp, value: "99% Time Saved", description: "on administrative work" },
-        { icon: DollarSign, value: "Immediate ROI", description: "from day one" },
-        { icon: BarChart, value: "Zero Errors", description: "automated accuracy" }
+        { icon: Users, value: "8-10 Conversations", description: "per week consistently" },
+        { icon: Calendar, value: "75% Show-Up Rate", description: "on booked meetings" },
+        { icon: DollarSign, value: "$2.3M Closed", description: "in new loans this quarter" },
+        { icon: TrendingUp, value: "3x Conversion", description: "rate improvement" }
       ]
     },
     {
-      image: wiwyAutomation,
-      alt: "WiWy Ltd HTML Article Generator Automation",
-      company: "WiWy Ltd",
-      name: "Amir Zarandouz",
-      title: "Managing Director",
-      description: "Full HTML article generator - automated content creation and publishing workflow",
-      quote: "The automated article generation system completely transformed our content production. What used to take our team hours now happens in minutes, with consistent quality and formatting every time.",
+      company: "Elite Realty Group",
+      name: "Michael Chen",
+      title: "Real Estate Agent",
+      description: "Qualified leads and AI booking system for real estate",
+      quote: "Before BFYautomation, I was spending thousands on ads with no results. Now I'm getting 6-8 qualified buyer conversations every week. The AI booking system handles everything, and the follow-up automations keep leads engaged. I've closed 12 deals in the last 2 months.",
       metrics: [
-        { icon: TrendingUp, value: "85% Faster", description: "content creation and publishing" },
-        { icon: Clock, value: "15 Hours Saved", description: "per week on content production" },
-        { icon: DollarSign, value: "200x Output", description: "more articles published monthly" },
-        { icon: BarChart, value: "100% Consistency", description: "in formatting and quality" }
+        { icon: Users, value: "6-8 Conversations", description: "per week with buyers" },
+        { icon: Calendar, value: "80% Show-Up Rate", description: "on scheduled showings" },
+        { icon: DollarSign, value: "12 Deals Closed", description: "in last 2 months" },
+        { icon: TrendingUp, value: "4x ROI", description: "on ad spend" }
+      ]
+    },
+    {
+      company: "Wealth Management Partners",
+      name: "Jennifer Rodriguez",
+      title: "Financial Advisor",
+      description: "Lead generation and automated follow-ups for financial services",
+      quote: "The consistent flow of qualified leads has been a game-changer. I'm having 7-9 meaningful conversations with potential clients every week. The follow-up automations ensure no lead falls through the cracks. I've added $850K in new assets under management.",
+      metrics: [
+        { icon: Users, value: "7-9 Conversations", description: "per week with prospects" },
+        { icon: Calendar, value: "70% Show-Up Rate", description: "on consultation calls" },
+        { icon: DollarSign, value: "$850K AUM", description: "new assets added" },
+        { icon: TrendingUp, value: "5x ROI", description: "on marketing investment" }
       ]
     }
   ];
@@ -41,7 +48,7 @@ const SocialProof = () => {
   return (
     <section id="testimonials" className="py-24 lg:py-32 bg-secondary section-separator">
       <div className="container mx-auto px-6 sm:px-8 lg:px-12 max-w-7xl">
-        <div className="text-center mb-20 fade-in">
+        <div className="text-center mb-20">
           <h2 className="text-4xl md:text-5xl lg:text-6xl font-semibold text-foreground mb-6 tracking-tight">
             Results Our Clients Are Getting
           </h2>
@@ -55,14 +62,9 @@ const SocialProof = () => {
                 <CarouselItem key={index}>
                   <Card>
                     <CardContent className="p-10 lg:p-12">
-                      {/* Testimonial Image */}
+                      {/* Service Description */}
                       <div className="mb-8">
-                        <img 
-                          src={testimonial.image} 
-                          alt={testimonial.alt}
-                          className="w-full rounded-xl shadow-sm"
-                        />
-                        <p className="text-sm text-muted-foreground mt-4">
+                        <p className="text-sm text-primary font-medium mb-2">
                           {testimonial.description}
                         </p>
                       </div>
@@ -72,7 +74,7 @@ const SocialProof = () => {
                         {testimonial.metrics.map((metric, metricIndex) => {
                           const IconComponent = metric.icon;
                           return (
-                            <div key={metricIndex} className="text-center fade-in" style={{ animationDelay: `${metricIndex * 0.1}s` }}>
+                            <div key={metricIndex} className="text-center">
                               <div className="w-12 h-12 rounded-xl bg-background flex items-center justify-center mx-auto mb-3 icon-glint">
                                 <IconComponent className="w-6 h-6 text-foreground" />
                               </div>

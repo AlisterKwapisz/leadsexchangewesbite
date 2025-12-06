@@ -8,10 +8,10 @@ const FinalCTA = () => {
       <div className="container mx-auto px-6 sm:px-8 lg:px-12 max-w-7xl">
         <div className="text-center mb-20 fade-in">
           <h2 className="text-4xl md:text-5xl lg:text-6xl font-semibold text-foreground mb-6 tracking-tight">
-            Ready to Transform Your Business with AI Automation?
+            Ready to Get 5–10 Qualified Conversations Every Week?
           </h2>
           <p className="text-xl md:text-2xl text-muted-foreground max-w-4xl mx-auto leading-relaxed">
-            Stop letting manual tasks slow down your team. Start your risk-free consultation today.
+            Start generating consistent, qualified leads for your business. Book your free consultation today.
           </p>
         </div>
 
