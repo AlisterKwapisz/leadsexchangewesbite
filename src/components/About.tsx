@@ -11,7 +11,7 @@ const About = () => {
               Who We Are
             </h2>
             <p className="text-xl md:text-2xl text-muted-foreground max-w-4xl mx-auto leading-relaxed">
-              BFYautomation builds AI-powered automation systems that help businesses save time, 
+              NewLeadsFast builds AI-powered lead generation systems that help businesses get consistent qualified conversations, 
               increase conversions, and scale operations effortlessly.
             </p>
           </div>
@@ -59,10 +59,10 @@ const About = () => {
             </div>
           </div>
 
-          {/* What You Get With BFYautomation */}
+          {/* What You Get With NewLeadsFast */}
           <div className="text-center mb-16 max-w-4xl mx-auto">
             <h2 className="text-3xl md:text-5xl font-bold text-foreground mb-4">
-              What You Get With BFYautomation
+              What You Get With NewLeadsFast
             </h2>
             <p className="text-xl text-muted-foreground">
               Real results that transform how your business operates

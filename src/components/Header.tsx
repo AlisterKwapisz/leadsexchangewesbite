@@ -4,7 +4,6 @@ import { useState } from "react";
 import { Link } from "react-router-dom";
 import { useAuthContext } from "@/contexts/AuthContext";
 import AuthModal from "./AuthModal";
-import bfyLogo from "@/assets/bfy-logo.jpeg";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -31,7 +30,9 @@ const Header = () => {
           {/* Logo */}
           <div className="flex-shrink-0">
             <Link to="/">
-              <img src={bfyLogo} alt="BFY - Built For You" className="h-20 w-auto" />
+              <h1 className="text-2xl font-bold text-foreground">
+                New<span style={{ color: '#3388ff' }}>Leads</span>Fast
+              </h1>
             </Link>
           </div>
 

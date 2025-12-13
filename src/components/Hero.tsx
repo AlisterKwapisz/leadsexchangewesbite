@@ -1,5 +1,5 @@
 import { Button } from "@/components/ui/button";
-import { Clock, Bot, Zap } from "lucide-react";
+import { Users, TrendingUp, Bot } from "lucide-react";
 
 const Hero = () => {
   return (
@@ -24,19 +24,19 @@ const Hero = () => {
           <div className="grid md:grid-cols-3 gap-6 mb-12 max-w-4xl mx-auto">
             <div className="bg-card/50 backdrop-blur-sm rounded-2xl p-6 shadow-lg border border-border/50 transition-all duration-300">
               <div className="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center mx-auto mb-4 icon-glint">
-                <Clock className="w-6 h-6 text-primary" />
+                <Users className="w-6 h-6 text-primary" />
               </div>
-              <div className="font-semibold text-foreground mb-2">Save Time Daily</div>
-              <div className="text-sm text-muted-foreground">Automate repetitive tasks and focus on growth</div>
+              <div className="font-semibold text-foreground mb-2">5–10 Qualified Conversations</div>
+              <div className="text-sm text-muted-foreground">Consistent weekly flow of pre-qualified leads ready to talk</div>
             </div>
             <div
               className="bg-card/50 backdrop-blur-sm rounded-2xl p-6 shadow-lg border border-border/50 transition-all duration-300"
             >
               <div className="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center mx-auto mb-4 icon-glint">
-                <Zap className="w-6 h-6 text-primary" />
+                <TrendingUp className="w-6 h-6 text-primary" />
               </div>
-              <div className="font-semibold text-foreground mb-2">Increase Conversions</div>
-              <div className="text-sm text-muted-foreground">Never miss a lead with 24/7 automation</div>
+              <div className="font-semibold text-foreground mb-2">Higher Show-Up Rates</div>
+              <div className="text-sm text-muted-foreground">AI-powered follow-ups keep leads engaged and invested</div>
             </div>
             <div
               className="bg-card/50 backdrop-blur-sm rounded-2xl p-6 shadow-lg border border-border/50 transition-all duration-300"
@@ -44,8 +44,8 @@ const Hero = () => {
               <div className="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center mx-auto mb-4 icon-glint">
                 <Bot className="w-6 h-6 text-primary" />
               </div>
-              <div className="font-semibold text-foreground mb-2">Minimal Oversight</div>
-              <div className="text-sm text-muted-foreground">Set it up once, let it run smoothly</div>
+              <div className="font-semibold text-foreground mb-2">Zero Manual Work</div>
+              <div className="text-sm text-muted-foreground">We handle ads, nurturing, and booking - you just show up</div>
             </div>
           </div>
 
@@ -65,11 +65,6 @@ const Hero = () => {
               <a href="#products">Explore Our Solutions</a>
             </Button>
           </div>
-
-          {/* Trust Indicator */}
-          <p className="text-muted-foreground text-sm">
-            Trusted by businesses to automate lead nurturing and scale operations
-          </p>
         </div>
       </div>
     </section>

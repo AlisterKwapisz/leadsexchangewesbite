@@ -3,7 +3,6 @@ import Hero from "@/components/Hero";
 import TrustStrip from "@/components/TrustStrip";
 import ProcessDiagram from "@/components/ProcessDiagram";
 import OfferCards from "@/components/OfferCards";
-import SocialProof from "@/components/SocialProof";
 import FAQ from "@/components/FAQ";
 import Urgency from "@/components/Urgency";
 import Footer from "@/components/Footer";
@@ -17,7 +16,6 @@ const Index = () => {
       <Header />
       <main>
         <Hero />
-        <SocialProof />
         <TrustStrip />
         <ProcessDiagram />
         <OfferCards />

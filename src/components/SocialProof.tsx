@@ -9,7 +9,7 @@ const SocialProof = () => {
       name: "Sarah Mitchell",
       title: "Senior Mortgage Broker",
       description: "Lead generation and booking automation for mortgage brokers",
-      quote: "BFYautomation has completely transformed my business. I'm now getting 8-10 qualified conversations every single week. The leads are pre-warmed, interested, and ready to talk. My conversion rate has tripled, and I've closed $2.3M in new loans this quarter alone.",
+      quote: "NewLeadsFast has completely transformed my business. I'm now getting 8-10 qualified conversations every single week. The leads are pre-warmed, interested, and ready to talk. My conversion rate has tripled, and I've closed $2.3M in new loans this quarter alone.",
       metrics: [
         { icon: Users, value: "8-10 Conversations", description: "per week consistently" },
         { icon: Calendar, value: "75% Show-Up Rate", description: "on booked meetings" },
@@ -22,7 +22,7 @@ const SocialProof = () => {
       name: "Michael Chen",
       title: "Real Estate Agent",
       description: "Qualified leads and AI booking system for real estate",
-      quote: "Before BFYautomation, I was spending thousands on ads with no results. Now I'm getting 6-8 qualified buyer conversations every week. The AI booking system handles everything, and the follow-up automations keep leads engaged. I've closed 12 deals in the last 2 months.",
+      quote: "Before NewLeadsFast, I was spending thousands on ads with no results. Now I'm getting 6-8 qualified buyer conversations every week. The AI booking system handles everything, and the follow-up automations keep leads engaged. I've closed 12 deals in the last 2 months.",
       metrics: [
         { icon: Users, value: "6-8 Conversations", description: "per week with buyers" },
         { icon: Calendar, value: "80% Show-Up Rate", description: "on scheduled showings" },
