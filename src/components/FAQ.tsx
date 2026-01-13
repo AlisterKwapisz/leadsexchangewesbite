@@ -4,60 +4,61 @@ import {
   AccordionItem,
   AccordionTrigger,
 } from "@/components/ui/accordion";
+import { Button } from "@/components/ui/button";
 
 const FAQ = () => {
   const faqs = [
     {
-      question: "How do you guarantee 5–10 qualified conversations per week?",
-      answer: "We run targeted ads to capture leads, then use AI automations to nurture and follow up with them until they're warmed up and ready to talk. Our proven process ensures leads are pre-qualified and interested before you ever pick up the phone. We track metrics weekly and adjust campaigns to maintain consistent results."
+      question: "What exactly is Leads Exchange?",
+      answer: "Leads Exchange is a way for brokers to receive genuine mortgage enquiries inside a system that handles follow-up and organisation automatically. We don't just pass on form fills. Enquiries are captured, followed up, nudged, and progressed so that when you speak to someone, they're more likely to be ready for a proper conversation."
     },
     {
-      question: "What's the difference between Qualified Leads and Booked Meetings?",
-      answer: "Qualified Leads: We deliver pre-qualified leads directly to you - you handle the booking. Booked Meetings: Our AI agents handle the entire process from initial contact through booking, putting meetings directly in your calendar. Both options include follow-up automations to maximize show-up rates."
+      question: "Do you sell leads?",
+      answer: "Yes — we're upfront about that. Selling enquiries is one of the ways we monetise the platform. The difference is that leads arrive inside Revenue Infrastructure, not just as names in your inbox. That means less chasing, fewer dead ends, and more control."
     },
     {
-      question: "How long does it take to start seeing results?",
-      answer: "Most clients start seeing qualified conversations within 2-3 weeks of launch. We typically see 3-5 conversations in the first week, scaling up to 5-10 per week by week 3-4 as campaigns optimize and automations warm up your leads."
+      question: "Are the leads exclusive?",
+      answer: "This depends on the enquiry type and current demand. Some enquiries are exclusive, others may be shared in limited cases. We're transparent about how enquiries are handled and don't oversell volume beyond what can be supported."
     },
     {
-      question: "What industries do you work with?",
-      answer: "We specialize in mortgage brokers, real estate agents, financial advisors, insurance agents, and other service-based businesses that rely on client conversations. If your business needs consistent qualified leads, we can help."
+      question: "What type of enquiries do you provide?",
+      answer: "We focus on UK mortgage enquiries, including: Remortgages, Home movers, and First-time buyers (where relevant). All enquiries are worked through the same system before you speak to them."
     },
     {
-      question: "How do you qualify leads before I talk to them?",
-      answer: "Our AI agents engage with leads through multiple touchpoints, asking qualifying questions and gauging interest levels. We also use targeted ad campaigns to ensure we're reaching people actively looking for your services. Only leads who show genuine interest and meet your criteria get passed to you."
+      question: "How quickly will I receive leads?",
+      answer: "Leads don't arrive all at once. Once your account is live, there's usually a short warm-up period while the system starts routing enquiries properly. After that, leads drip in naturally, reflecting how enquiries occur in the real world."
     },
     {
-      question: "What if I'm not getting the promised number of conversations?",
-      answer: "We track all metrics weekly and optimize campaigns continuously. If we're not hitting targets, we adjust ad targeting, messaging, and automation sequences until we do. Your success is our success - we don't get paid unless you're getting results."
+      question: "How does the follow-up work?",
+      answer: "Follow-up is handled via a combination of WhatsApp, SMS, and Email. The system nudges people to respond, provide missing info, and book calls — so you're not manually chasing every enquiry. You stay in control of conversations, but the admin is reduced."
     },
     {
-      question: "Do I need to be tech-savvy to use your services?",
-      answer: "Not at all. We handle everything - ad management, automation setup, lead qualification, and booking. You just show up for the conversations. We provide a simple dashboard to track your leads and results, but you can focus on what you do best: closing deals."
+      question: "What if a lead doesn't answer or isn't suitable?",
+      answer: "Not every enquiry will convert — that's reality. However, we operate a clear quality and returns policy. Genuine issues such as duplicate enquiries, dead numbers, or obvious fake details are reviewed and credited in line with our policy. \"Didn't answer\" or \"not interested\" enquiries aren't refundable."
+    },
+    {
+      question: "Is there a minimum commitment?",
+      answer: "No long-term contracts. Where pilot batches are offered, they're exactly that — a one-off batch designed to let you test quality and process without ongoing obligation."
     },
     {
       question: "How much does it cost?",
-      answer: "Pricing varies based on your industry, target market, and whether you choose Qualified Leads or Booked Meetings. During your free consultation, we'll analyze your needs and provide a custom quote. Most clients see ROI within the first month from closed deals."
+      answer: "Pricing varies depending on enquiry type and availability. When pilot batches are available, pricing is clearly stated upfront. There are no hidden fees or subscriptions."
     },
     {
-      question: "Can I pause or cancel anytime?",
-      answer: "Yes, you can pause or cancel your service at any time. We work on a monthly basis with no long-term contracts. However, most clients stay because they're consistently getting qualified conversations that turn into revenue."
-    },
-    {
-      question: "What platforms do you run ads on?",
-      answer: "We primarily use Facebook, Instagram, Google, and LinkedIn depending on your target audience and industry. During your consultation, we'll determine which platforms will work best for your specific business and goals."
+      question: "Who is this best suited for?",
+      answer: "Leads Exchange works best for brokers who are actively writing business, can respond to enquiries promptly, want to reduce admin and chasing, and value control over raw volume. It's not a fit for brokers who are completely at capacity or unable to follow up enquiries."
     }
   ];
 
   return (
-    <section className="py-24 lg:py-32 bg-background section-separator">
+    <section id="faq" className="py-24 lg:py-32 bg-background section-separator">
       <div className="container mx-auto px-6 sm:px-8 lg:px-12 max-w-7xl">
         <div className="text-center mb-20">
           <h2 className="text-4xl md:text-5xl lg:text-6xl font-semibold text-foreground mb-6 tracking-tight">
             Frequently Asked Questions
           </h2>
           <p className="text-xl md:text-2xl text-muted-foreground leading-relaxed">
-            Get answers to common questions about our lead generation services
+            Everything you need to know about Leads Exchange
           </p>
         </div>
 
@@ -78,6 +79,17 @@ const FAQ = () => {
               </AccordionItem>
             ))}
           </Accordion>
+
+          <div className="text-center mt-12">
+            <Button variant="cta" size="lg" className="text-lg px-10 py-7 shadow-xl hover:shadow-2xl" asChild>
+              <a href="https://app.leadsexchange.co.uk" target="_blank" rel="noopener noreferrer">
+                Create Your Free Account
+              </a>
+            </Button>
+            <p className="text-sm text-muted-foreground mt-4">
+              No payment details required. Explore the platform risk-free.
+            </p>
+          </div>
         </div>
       </div>
     </section>

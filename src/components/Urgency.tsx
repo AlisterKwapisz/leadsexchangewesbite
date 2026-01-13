@@ -1,49 +1,64 @@
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
-import { CheckCircle, Users, Clock } from "lucide-react";
+import { CheckCircle, Percent, Tag } from "lucide-react";
 
 const Urgency = () => {
   const benefits = [
-    "Free Lead Generation Consultation & Strategy Audit ($2,000 value)",
-    "Custom lead generation strategy tailored to your business and target market", 
-    "Guaranteed 5–10 qualified conversations per week with weekly campaign optimization",
-    "Priority support and ongoing lead quality improvements"
+    "10 genuine UK remortgage enquiries",
+    "Full contact details and enquiry information",
+    "Automated follow-up via WhatsApp, SMS, and email", 
+    "Organised delivery inside Revenue Infrastructure",
+    "Clear quality and returns policy",
+    "No subscription or ongoing commitment"
   ];
 
   return (
-    <section className="py-24 lg:py-32 bg-secondary section-separator">
+    <section id="limited-offer" className="py-24 lg:py-32 bg-gradient-to-b from-accent/5 to-transparent section-separator">
       <div className="container mx-auto px-6 sm:px-8 lg:px-12 max-w-7xl">
-        <Card className="max-w-5xl mx-auto transition-all duration-500">
+        <Card className="max-w-5xl mx-auto transition-all duration-500 border-accent/30 shadow-2xl">
           <CardContent className="p-10 lg:p-16">
             <div className="text-center mb-12">
-              <div className="w-20 h-20 rounded-3xl bg-gradient-to-br from-primary/20 to-accent/20 flex items-center justify-center mx-auto mb-8 icon-glint shadow-xl">
-                <Users className="w-10 h-10 text-primary" />
+              <div className="w-20 h-20 rounded-3xl bg-gradient-to-br from-accent/20 to-primary/20 flex items-center justify-center mx-auto mb-8 shadow-xl">
+                <Tag className="w-10 h-10 text-accent" />
               </div>
               <h2 className="text-4xl md:text-5xl font-semibold text-foreground mb-6 tracking-tight">
-                Limited Availability - Only 5 New Clients Per Month
+                Limited Offer - Pilot Batch
               </h2>
               <p className="text-xl md:text-2xl text-muted-foreground mb-8 leading-relaxed max-w-3xl mx-auto">
-                To ensure exceptional results, we limit our client intake. Each client gets dedicated campaign optimization, custom lead generation strategies, and white-glove service to guarantee consistent qualified conversations.
+                Test Leads Exchange with a one-off pilot batch at half price
               </p>
             </div>
 
-            <div className="bg-secondary/50 backdrop-blur-sm rounded-2xl p-8 mb-12 border border-primary/20">
-              <div className="flex items-center justify-center gap-4 mb-4">
-                <Clock className="w-7 h-7 text-primary" />
-                <h3 className="text-2xl md:text-3xl font-semibold text-foreground">
-                  3 spots remaining for {new Date().toLocaleDateString('en-US', { month: 'long', year: 'numeric' })}
-                </h3>
+            <div className="bg-gradient-to-br from-accent/10 to-primary/5 rounded-2xl p-8 mb-12 border border-accent/30">
+              <div className="text-center mb-6">
+                <div className="flex items-center justify-center gap-4 mb-4">
+                  <Percent className="w-8 h-8 text-accent" />
+                  <h3 className="text-3xl md:text-4xl font-bold text-foreground">
+                    50% Off
+                  </h3>
+                </div>
+                <p className="text-lg text-muted-foreground mb-4">
+                  10 Remortgage Leads
+                </p>
+                <div className="flex items-center justify-center gap-4">
+                  <span className="text-3xl font-bold line-through text-muted-foreground/50">
+                    £80 + VAT
+                  </span>
+                  <span className="text-5xl font-bold text-accent">
+                    £40 + VAT
+                  </span>
+                </div>
               </div>
             </div>
 
             <div className="mb-10">
               <h4 className="font-semibold text-xl mb-6 text-center text-foreground">
-                What You Get When You Act Now:
+                What's Included:
               </h4>
-              <div className="grid md:grid-cols-2 gap-6">
+              <div className="grid md:grid-cols-2 gap-4">
                 {benefits.map((benefit, index) => (
                   <div key={index} className="flex items-start gap-4">
-                    <div className="icon-glint rounded-full">
+                    <div className="rounded-full">
                       <CheckCircle className="w-5 h-5 text-success mt-0.5 flex-shrink-0" />
                     </div>
                     <span className="text-muted-foreground leading-relaxed">{benefit}</span>
@@ -53,11 +68,14 @@ const Urgency = () => {
             </div>
 
             <div className="text-center">
-              <Button variant="cta" size="lg" asChild>
-                <a href="https://calendly.com/bfyautomation/free-consultation" target="_blank" rel="noopener noreferrer">
-                  Claim Your Free Consultation Now
+              <Button variant="cta" size="lg" className="text-lg px-10 py-7 shadow-xl hover:shadow-2xl" asChild>
+                <a href="https://app.leadsexchange.co.uk" target="_blank" rel="noopener noreferrer">
+                  Sign Up Now
                 </a>
               </Button>
+              <p className="text-sm text-muted-foreground mt-4">
+                Create your free account to access this offer
+              </p>
             </div>
           </CardContent>
         </Card>

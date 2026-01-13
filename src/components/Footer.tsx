@@ -1,8 +1,8 @@
 const Footer = () => {
   const links = [
-    { name: "Work", href: "#work" },
-    { name: "Proof", href: "#proof" },
-    { name: "Contact", href: "#contact" },
+    { name: "How It Works", href: "#lead-details" },
+    { name: "FAQ", href: "#faq" },
+    { name: "Limited Offer", href: "#limited-offer" },
     { name: "Privacy", href: "/privacy" },
   ];
 
@@ -13,9 +13,11 @@ const Footer = () => {
         <div className="grid md:grid-cols-2 gap-12 mb-12">
           {/* Brand */}
           <div>
-            <h3 className="text-xl font-semibold text-foreground mb-4">NewLeadsFast</h3>
+            <h3 className="text-xl font-semibold text-foreground mb-4">
+              Leads<span className="text-accent">Exchange</span>
+            </h3>
             <p className="text-muted-foreground text-sm leading-relaxed max-w-md">
-              Transforming businesses through custom AI automation solutions. Save time, scale operations, and focus on what matters most.
+              Add mortgage enquiries without adding admin. Self-service platform with genuine UK leads, automated follow-up, and proper organisation.
             </p>
           </div>
 
@@ -40,7 +42,7 @@ const Footer = () => {
         {/* Bottom */}
         <div className="border-t border-border pt-8 text-center">
           <p className="text-muted-foreground text-sm">
-            © {new Date().getFullYear()} NewLeadsFast. All rights reserved.
+            © {new Date().getFullYear()} LeadsExchange. All rights reserved.
           </p>
         </div>
       </div>

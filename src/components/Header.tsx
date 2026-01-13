@@ -19,8 +19,8 @@ const Header = () => {
 
   const navItems = [
     { name: "Home", href: "/", isLink: true },
-    { name: "About", href: "/about", isLink: true },
-    { name: "Contact", href: "/contact", isLink: true },
+    { name: "How It Works", href: "/#lead-details", isLink: false },
+    { name: "FAQ", href: "/#faq", isLink: false },
   ];
 
   return (
@@ -29,9 +29,14 @@ const Header = () => {
         <div className="flex h-auto py-2.5 items-center relative">
           {/* Logo */}
           <div className="flex-shrink-0">
-            <Link to="/">
+            <Link to="/" className="flex items-center gap-3">
+              <img 
+                src="/leads-exchange-logo.png" 
+                alt="LeadsExchange Logo" 
+                className="h-10 w-10 object-contain"
+              />
               <h1 className="text-2xl font-bold text-foreground">
-                New<span style={{ color: '#3388ff' }}>Leads</span>Fast
+                Leads<span className="text-accent">Exchange</span>
               </h1>
             </Link>
           </div>
@@ -39,13 +44,23 @@ const Header = () => {
           {/* Desktop Navigation - Centered */}
           <nav className="hidden md:flex items-center space-x-8 absolute left-1/2 transform -translate-x-1/2">
             {navItems.map((item) => (
-              <Link
-                key={item.name}
-                to={item.href}
-                className="text-muted-foreground hover:text-primary transition-colors text-sm font-medium"
-              >
-                {item.name}
-              </Link>
+              item.isLink ? (
+                <Link
+                  key={item.name}
+                  to={item.href}
+                  className="text-muted-foreground hover:text-primary transition-colors text-sm font-medium"
+                >
+                  {item.name}
+                </Link>
+              ) : (
+                <a
+                  key={item.name}
+                  href={item.href}
+                  className="text-muted-foreground hover:text-primary transition-colors text-sm font-medium"
+                >
+                  {item.name}
+                </a>
+              )
             ))}
           </nav>
 
@@ -74,9 +89,9 @@ const Header = () => {
                 </DropdownMenuContent>
               </DropdownMenu>
             ) : (
-              <Button variant="accent" size="sm" asChild>
-                <a href="https://calendly.com/bfyautomation/new-meeting" target="_blank" rel="noopener noreferrer">
-                  Book a call
+              <Button variant="cta" size="sm" asChild>
+                <a href="https://app.leadsexchange.co.uk" target="_blank" rel="noopener noreferrer">
+                  Sign Up
                 </a>
               </Button>
             )}
@@ -101,14 +116,25 @@ const Header = () => {
           <div className="md:hidden border-t bg-background">
             <div className="px-2 pt-2 pb-3 space-y-1">
               {navItems.map((item) => (
-                <Link
-                  key={item.name}
-                  to={item.href}
-                  className="block px-3 py-2 text-base font-medium text-muted-foreground hover:text-primary transition-colors"
-                  onClick={() => setIsMenuOpen(false)}
-                >
-                  {item.name}
-                </Link>
+                item.isLink ? (
+                  <Link
+                    key={item.name}
+                    to={item.href}
+                    className="block px-3 py-2 text-base font-medium text-muted-foreground hover:text-primary transition-colors"
+                    onClick={() => setIsMenuOpen(false)}
+                  >
+                    {item.name}
+                  </Link>
+                ) : (
+                  <a
+                    key={item.name}
+                    href={item.href}
+                    className="block px-3 py-2 text-base font-medium text-muted-foreground hover:text-primary transition-colors"
+                    onClick={() => setIsMenuOpen(false)}
+                  >
+                    {item.name}
+                  </a>
+                )
               ))}
               
               <div className="flex flex-col space-y-2 px-3 pt-4">
@@ -126,9 +152,9 @@ const Header = () => {
                     </Button>
                   </>
                 ) : (
-                  <Button variant="accent" size="sm" className="w-full" asChild>
-                    <a href="https://calendly.com/bfyautomation/new-meeting" target="_blank" rel="noopener noreferrer">
-                      Book a call
+                  <Button variant="cta" size="sm" className="w-full" asChild>
+                    <a href="https://app.leadsexchange.co.uk" target="_blank" rel="noopener noreferrer">
+                      Sign Up
                     </a>
                   </Button>
                 )}

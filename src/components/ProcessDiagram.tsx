@@ -1,4 +1,4 @@
-import { ArrowRight, Megaphone, Bot, Phone, CheckCircle } from "lucide-react";
+import { ArrowRight, Megaphone, Bot, Phone } from "lucide-react";
 
 const ProcessDiagram = () => {
   const steps = [
@@ -6,38 +6,31 @@ const ProcessDiagram = () => {
       icon: Megaphone,
       title: "Run Ads",
       description: "We run targeted ads to capture qualified leads",
-      color: "from-blue-500/20 to-blue-600/20"
+      color: "from-primary/20 to-primary/30"
     },
     {
       icon: Bot,
       title: "Automations Follow Up",
       description: "AI automations nurture leads until they're ready",
-      color: "from-purple-500/20 to-purple-600/20"
+      color: "from-primary/20 to-primary/30"
     },
     {
       icon: Phone,
       title: "Owner Calls",
       description: "You call leads who are invested, warmed up, and interested",
-      color: "from-green-500/20 to-green-600/20"
-    },
-    {
-      icon: CheckCircle,
-      title: "Qualified Conversations",
-      description: "Result: 5–10 qualified client conversations every week",
-      color: "from-primary/20 to-accent/20"
+      color: "from-primary/20 to-primary/30"
     }
   ];
 
   return (
-    <section className="py-20 relative overflow-hidden section-separator" style={{ background: 'hsl(220 40% 8%)' }}>
-      <div className="absolute inset-0 bg-gradient-to-b from-primary/5 via-transparent to-primary/5 pointer-events-none"></div>
+    <section className="py-20 relative overflow-hidden section-separator bg-secondary/30">
       <div className="container mx-auto px-4 sm:px-6 lg:px-8 relative">
         <div className="text-center mb-16 max-w-4xl mx-auto">
           <h2 className="text-3xl md:text-5xl font-bold text-foreground mb-4">
-            How We Generate Qualified Conversations
+            How It Works
           </h2>
           <p className="text-xl text-muted-foreground">
-            Our proven process turns ads into booked meetings and closed deals
+            Simple, automated process from enquiry to conversation
           </p>
         </div>
 
